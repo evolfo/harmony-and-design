@@ -1,0 +1,161 @@
+---
+// Services section with sophisticated hover interactions
+---
+
+<section id="services" class="relative py-32 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-20 space-y-4">
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight">
+        What we do
+      </h2>
+      <p class="text-lg text-zinc-500 max-w-2xl mx-auto">
+        Two disciplines, one vision: creating experiences that resonate
+      </p>
+    </div>
+
+    <!-- Services grid -->
+    <div class="grid md:grid-cols-2 gap-px bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-2xl overflow-hidden">
+      <!-- Web Development -->
+      <div class="service-card group relative bg-zinc-950 p-12 lg:p-16 overflow-hidden">
+        <!-- Animated background gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/5 to-blue-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+
+        <!-- Glow effect on hover -->
+        <div class="absolute -inset-[1px] bg-gradient-to-br from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-8">
+          <!-- Icon with animated ring -->
+          <div class="relative w-14 h-14">
+            <div class="absolute inset-0 rounded-2xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors duration-500"></div>
+            <div class="absolute inset-0 rounded-2xl bg-blue-500/20 animate-ping-slow opacity-0 group-hover:opacity-100"></div>
+            <div class="relative w-full h-full rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-blue-400 transition-transform duration-500 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-3xl md:text-4xl font-light group-hover:text-blue-50 transition-colors duration-500">
+            Web Development
+          </h3>
+
+          <!-- Description -->
+          <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
+            Pixel-perfect, blazingly fast web experiences built with modern technologies.
+            From elegant landing pages to complex web applications that users love.
+          </p>
+
+          <!-- Tech stack -->
+          <div class="space-y-4">
+            <h4 class="text-xs uppercase tracking-widest text-zinc-600 group-hover:text-zinc-500 transition-colors duration-500">Technologies</h4>
+            <ul class="grid grid-cols-2 gap-3 text-sm">
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                React & Next.js
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                Astro & Tailwind
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                TypeScript
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                Accessibility
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                Performance
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                SEO & Analytics
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Music Composition -->
+      <div class="service-card group relative bg-zinc-950 p-12 lg:p-16 overflow-hidden">
+        <!-- Animated background gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+
+        <!-- Glow effect on hover -->
+        <div class="absolute -inset-[1px] bg-gradient-to-br from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 pointer-events-none"></div>
+
+        <div class="relative z-10 space-y-8">
+          <!-- Icon with animated ring -->
+          <div class="relative w-14 h-14">
+            <div class="absolute inset-0 rounded-2xl bg-purple-500/10 group-hover:bg-purple-500/20 transition-colors duration-500"></div>
+            <div class="absolute inset-0 rounded-2xl bg-purple-500/20 animate-ping-slow opacity-0 group-hover:opacity-100"></div>
+            <div class="relative w-full h-full rounded-2xl flex items-center justify-center">
+              <svg class="w-7 h-7 text-purple-400 transition-transform duration-500 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <h3 class="text-3xl md:text-4xl font-light group-hover:text-purple-50 transition-colors duration-500">
+            Music Composition
+          </h3>
+
+          <!-- Description -->
+          <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
+            Original compositions that evoke emotion and elevate your project.
+            From cinematic scores to brand soundscapes that resonate with audiences.
+          </p>
+
+          <!-- Services list -->
+          <div class="space-y-4">
+            <h4 class="text-xs uppercase tracking-widest text-zinc-600 group-hover:text-zinc-500 transition-colors duration-500">Specialties</h4>
+            <ul class="grid grid-cols-2 gap-3 text-sm">
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Film & Media
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Brand Audio
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Game Soundtracks
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Podcast Themes
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Custom Scores
+              </li>
+              <li class="flex items-center gap-3 text-zinc-500 group-hover:text-zinc-400 transition-colors duration-500">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Sound Design
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes ping-slow {
+    75%, 100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  .animate-ping-slow {
+    animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+</style>

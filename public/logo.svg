@@ -1,0 +1,26 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Combined symbol: Code bracket + Musical note -->
+  <!-- Left bracket (code) -->
+  <path d="M14 12L8 24L14 36" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Right bracket (code) -->
+  <path d="M34 12L40 24L34 36" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Musical note stem integrated in center -->
+  <path d="M24 12V32" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Musical note head -->
+  <ellipse cx="24" cy="34" rx="3.5" ry="2.5" fill="url(#logoGradient)"/>
+
+  <!-- Subtle wave/sound wave accent -->
+  <path d="M18 24C20 22 22 22 24 24C26 26 28 26 30 24" stroke="url(#logoGradient)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+</svg>

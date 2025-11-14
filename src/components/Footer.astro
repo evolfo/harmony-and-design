@@ -1,0 +1,131 @@
+---
+// Footer with refined design and newsletter signup
+import { siteConfig } from "../config/site";
+---
+
+<footer class="relative border-t border-white/5 bg-zinc-950">
+  <!-- Main footer content -->
+  <div class="max-w-7xl mx-auto px-6 py-16 lg:py-20">
+    <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+      <!-- Brand section -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <h3
+            class="text-2xl font-light tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent"
+          >
+            Harmony & Design
+          </h3>
+          <p class="mt-3 text-zinc-500 text-sm leading-relaxed max-w-md">
+            Crafting digital experiences and sonic landscapes that resonate.
+            Transforming ideas into reality through code and composition.
+          </p>
+        </div>
+
+        <!-- Social links -->
+        <div class="flex items-center gap-4">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 flex items-center justify-center transition-all duration-300 group"
+            aria-label="Email"
+          >
+            <svg
+              class="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-xs uppercase tracking-widest text-zinc-600">
+          Navigate
+        </h4>
+        <ul class="space-y-3">
+          <li>
+            <a
+              href={siteConfig.nav.services}
+              class="text-sm text-zinc-500 hover:text-white transition-colors"
+              >Services</a
+            >
+          </li>
+          <li>
+            <a
+              href={siteConfig.nav.process}
+              class="text-sm text-zinc-500 hover:text-white transition-colors"
+              >Process</a
+            >
+          </li>
+          <li>
+            <a
+              href={siteConfig.nav.work}
+              class="text-sm text-zinc-500 hover:text-white transition-colors"
+              >Work</a
+            >
+          </li>
+          <li>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              class="text-sm text-zinc-500 hover:text-white transition-colors"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact info -->
+      <div class="lg:col-span-4 space-y-4">
+        <h4 class="text-xs uppercase tracking-widest text-zinc-600">
+          Get in touch
+        </h4>
+        <div class="space-y-3">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="block text-sm text-zinc-400 hover:text-white transition-colors"
+          >
+            {siteConfig.email}
+          </a>
+          <p class="text-sm text-zinc-600">
+            Available for freelance projects and collaborations
+          </p>
+        </div>
+
+        <!-- Availability badge -->
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20"
+        >
+          <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+          <span class="text-xs text-emerald-300">Available for work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-white/5">
+    <div
+      class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4"
+    >
+      <p class="text-sm text-zinc-600">
+        © 2025 Harmony & Design. Crafted with precision.
+      </p>
+
+      <div class="flex items-center gap-6 text-xs text-zinc-600">
+        <a
+          href={siteConfig.pages.privacy}
+          class="hover:text-zinc-400 transition-colors">Privacy</a
+        >
+        <span>Built with Astro & Tailwind</span>
+      </div>
+    </div>
+  </div>
+</footer>

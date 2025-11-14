@@ -1,0 +1,197 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { siteConfig } from '../config/site'
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- SEO -->
+		<title>Privacy Policy — Harmony & Design</title>
+		<meta name="description" content="Privacy policy for Harmony & Design. Learn how we protect your data and respect your privacy." />
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+	</head>
+	<body class="font-['Inter',sans-serif] antialiased bg-zinc-950 text-white overflow-x-hidden">
+		<Header />
+
+		<main class="pt-32 pb-20 px-6">
+			<div class="max-w-4xl mx-auto">
+				<!-- Page header -->
+				<div class="mb-16 space-y-4">
+					<a href="/" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors group">
+						<svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+						</svg>
+						Back to home
+					</a>
+
+					<h1 class="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight">
+						Privacy Policy
+					</h1>
+
+					<p class="text-lg text-zinc-500">
+						Last updated: January 2025
+					</p>
+				</div>
+
+				<!-- Privacy content -->
+				<div class="prose prose-invert prose-zinc max-w-none">
+					<div class="space-y-12">
+						<!-- Introduction -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Introduction</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								At Harmony & Design, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you interact with our services.
+							</p>
+						</section>
+
+						<!-- Information Collection -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Information We Collect</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								When you contact us or use our services, we may collect the following types of information:
+							</p>
+							<ul class="space-y-2 text-zinc-400 list-disc list-inside">
+								<li>Contact information (name, email address)</li>
+								<li>Project details and requirements you share with us</li>
+								<li>Communications between us regarding your project</li>
+								<li>Payment information (processed securely through third-party payment processors)</li>
+							</ul>
+						</section>
+
+						<!-- How We Use Information -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">How We Use Your Information</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								We use the information we collect to:
+							</p>
+							<ul class="space-y-2 text-zinc-400 list-disc list-inside">
+								<li>Communicate with you about your project</li>
+								<li>Deliver the services you've requested</li>
+								<li>Process payments for our services</li>
+								<li>Improve our services and client experience</li>
+								<li>Comply with legal obligations</li>
+							</ul>
+						</section>
+
+						<!-- Data Sharing -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Data Sharing and Disclosure</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								We do not sell, rent, or trade your personal information to third parties. We may share your information only in the following circumstances:
+							</p>
+							<ul class="space-y-2 text-zinc-400 list-disc list-inside">
+								<li>With your explicit consent</li>
+								<li>With service providers who assist in project delivery (under strict confidentiality agreements)</li>
+								<li>When required by law or to protect legal rights</li>
+							</ul>
+						</section>
+
+						<!-- Data Security -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Data Security</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure.
+							</p>
+						</section>
+
+						<!-- Data Retention -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Data Retention</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								We retain your personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, unless a longer retention period is required or permitted by law.
+							</p>
+						</section>
+
+						<!-- Your Rights -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Your Rights</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								You have the right to:
+							</p>
+							<ul class="space-y-2 text-zinc-400 list-disc list-inside">
+								<li>Access the personal information we hold about you</li>
+								<li>Request correction of inaccurate information</li>
+								<li>Request deletion of your personal information</li>
+								<li>Object to or restrict processing of your data</li>
+								<li>Withdraw consent at any time</li>
+							</ul>
+							<p class="text-zinc-400 leading-relaxed mt-4">
+								To exercise any of these rights, please contact us at <a href={`mailto:${siteConfig.email}`} class="text-blue-400 hover:text-blue-300 transition-colors">{siteConfig.email}</a>.
+							</p>
+						</section>
+
+						<!-- Cookies and Analytics -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Cookies and Analytics</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								This website does not use cookies or third-party analytics tools to track your browsing behavior. We respect your privacy and believe in a minimal, privacy-first approach to web design.
+							</p>
+						</section>
+
+						<!-- Third-Party Links -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Third-Party Links</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								Our website may contain links to external sites. We are not responsible for the privacy practices or content of these third-party websites. We encourage you to review their privacy policies.
+							</p>
+						</section>
+
+						<!-- Children's Privacy -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Children's Privacy</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								Our services are not directed to individuals under the age of 18. We do not knowingly collect personal information from children.
+							</p>
+						</section>
+
+						<!-- Changes to Policy -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Changes to This Privacy Policy</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated "Last updated" date. We encourage you to review this policy periodically.
+							</p>
+						</section>
+
+						<!-- Contact -->
+						<section class="space-y-4">
+							<h2 class="text-2xl font-light text-white">Contact Us</h2>
+							<p class="text-zinc-400 leading-relaxed">
+								If you have any questions or concerns about this Privacy Policy or our data practices, please contact us at:
+							</p>
+							<div class="mt-4 p-6 rounded-2xl bg-white/5 border border-white/10">
+								<p class="text-white font-medium mb-2">Harmony & Design</p>
+								<p class="text-zinc-400">
+									Email: <a href={`mailto:${siteConfig.email}`} class="text-blue-400 hover:text-blue-300 transition-colors">{siteConfig.email}</a>
+								</p>
+							</div>
+						</section>
+					</div>
+				</div>
+
+				<!-- Back to top -->
+				<div class="mt-16 pt-8 border-t border-white/10 text-center">
+					<a href="#" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors group">
+						Back to top
+						<svg class="w-4 h-4 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>

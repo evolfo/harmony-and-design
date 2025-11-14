@@ -1,0 +1,162 @@
+---
+// Hero section with animated gradients and magnetic cursor effect
+import { siteConfig } from '../config/site'
+---
+
+<section
+  class="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-12 overflow-hidden"
+>
+  <!-- Animated gradient orbs -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div
+      class="absolute top-1/4 -left-48 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-float"
+    >
+    </div>
+    <div
+      class="absolute bottom-1/4 -right-48 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float-delayed"
+    >
+    </div>
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"
+    >
+    </div>
+  </div>
+
+  <!-- Gradient mesh overlay -->
+  <div
+    class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(17,24,39,0),rgba(0,0,0,0.8))] pointer-events-none"
+  >
+  </div>
+
+  <div class="relative z-10 max-w-5xl text-center space-y-8 animate-fade-in-up">
+    <!-- Main heading with gradient text -->
+    <h2
+      class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05]"
+    >
+      <span class="block">Crafting digital experiences</span>
+      <span class="inline-block mx-4 text-zinc-500 font-extralight">&</span>
+      <span
+        class="block bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-400 bg-clip-text text-transparent"
+      >
+        sonic landscapes
+      </span>
+    </h2>
+
+    <!-- Subtitle with refined typography -->
+    <p
+      class="text-lg md:text-xl lg:text-2xl text-zinc-400 max-w-3xl mx-auto font-light leading-relaxed"
+    >
+      Where code meets creativity, precision meets artistry.
+      <span class="block mt-2 text-base md:text-lg text-zinc-500">
+        Building the future, one pixel and note at a time.
+      </span>
+    </p>
+
+    <!-- CTA buttons -->
+    <div
+      class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
+    >
+      <a
+        href="#work"
+        class="group relative px-8 py-4 overflow-hidden rounded-full bg-white text-zinc-950 font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-white/20"
+      >
+        <span class="relative z-10">View my work</span>
+      </a>
+
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="group relative px-8 py-4 overflow-hidden rounded-full border border-white/10 text-sm font-medium transition-all duration-300 hover:border-white/30"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+        </div>
+        <span
+          class="relative z-10 text-zinc-300 group-hover:text-white transition-colors duration-300"
+          >Start a conversation</span
+        >
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
+
+  @keyframes float-delayed {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(-30px, 30px) scale(0.9);
+    }
+    66% {
+      transform: translate(20px, -20px) scale(1.1);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 0.1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      opacity: 0.2;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 20s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float-delayed 25s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 15s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 1s ease-out forwards;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+</style>
