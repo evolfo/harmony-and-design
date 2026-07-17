@@ -1,6 +1,8 @@
 ---
 // Footer with refined design and newsletter signup
 import { siteConfig } from "../config/site";
+
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="relative border-t border-white/5 bg-zinc-950">
@@ -116,7 +118,7 @@ import { siteConfig } from "../config/site";
       class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4"
     >
       <p class="text-sm text-zinc-600">
-        © 2025 Harmony & Design. Crafted with precision.
+        © {currentYear} Harmony & Design. Crafted with precision.
       </p>
 
       <div class="flex items-center gap-6 text-xs text-zinc-600">
