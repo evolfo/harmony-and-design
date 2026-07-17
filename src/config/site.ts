@@ -4,7 +4,7 @@
 
 export const siteConfig = {
   name: 'Harmony & Design',
-  email: 'harmony-and-design@proton.me',
+  email: 'angelo@harmonyand.design',
 
   links: {
     github: '#',
