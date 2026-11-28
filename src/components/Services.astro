@@ -1,5 +1,6 @@
 ---
 // Services section with sophisticated hover interactions
+import { siteConfig } from '../config/site'
 ---
 
 <section id="services" class="relative py-32 px-6">
@@ -7,10 +8,10 @@
     <!-- Section header -->
     <div class="text-center mb-20 space-y-4">
       <h2 class="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight">
-        What we do
+        Web development and music composition
       </h2>
       <p class="text-lg text-zinc-500 max-w-2xl mx-auto">
-        Two disciplines, one vision: creating experiences that resonate
+        Websites, web applications, and original music for projects that need clear thinking and careful craft.
       </p>
     </div>
 
@@ -43,8 +44,7 @@
 
           <!-- Description -->
           <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
-            Pixel-perfect, blazingly fast web experiences built with modern technologies.
-            From elegant landing pages to complex web applications that users love.
+            Websites and web applications designed around the people who use them. Work ranges from focused landing pages to complex product interfaces, with attention to accessibility, performance, and search fundamentals.
           </p>
 
           <!-- Tech stack -->
@@ -77,6 +77,11 @@
               </li>
             </ul>
           </div>
+
+          <a href={siteConfig.pages.webDevelopment} class="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-white transition-colors">
+            Explore web development services
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
 
@@ -107,8 +112,7 @@
 
           <!-- Description -->
           <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
-            Original compositions that evoke emotion and elevate your project.
-            From cinematic scores to brand soundscapes that resonate with audiences.
+            Original music for film, media, games, podcasts, brands, and digital products. The work ranges from cinematic scores to distinctive themes and soundscapes.
           </p>
 
           <!-- Services list -->
@@ -141,6 +145,11 @@
               </li>
             </ul>
           </div>
+
+          <a href={siteConfig.pages.musicComposition} class="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white transition-colors">
+            Explore music composition
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>

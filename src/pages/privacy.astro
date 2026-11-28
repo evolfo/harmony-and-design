@@ -1,28 +1,15 @@
 ---
-import '../styles/global.css'
+import SiteLayout from '../layouts/SiteLayout.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import { siteConfig } from '../config/site'
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="generator" content={Astro.generator} />
-
-		<!-- SEO -->
-		<title>Privacy Policy — Harmony & Design</title>
-		<meta name="description" content="Privacy policy for Harmony & Design. Learn how we protect your data and respect your privacy." />
-
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-	</head>
-	<body class="font-['Inter',sans-serif] antialiased bg-zinc-950 text-white overflow-x-hidden">
+	<SiteLayout
+		title="Privacy Policy | Harmony & Design"
+		description="Privacy policy for Harmony & Design. Learn how we handle information shared through project inquiries."
+		path={siteConfig.pages.privacy}
+	>
 		<Header />
 
 		<main class="pt-32 pb-20 px-6">
@@ -193,5 +180,4 @@ import { siteConfig } from '../config/site'
 		</main>
 
 		<Footer />
-	</body>
-</html>
+	</SiteLayout>

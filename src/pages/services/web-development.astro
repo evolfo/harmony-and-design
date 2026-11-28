@@ -1,0 +1,98 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import { siteConfig } from '../../config/site'
+---
+
+<SiteLayout
+	title="Web Development for Websites & Applications | Harmony & Design"
+	description="Harmony & Design develops responsive websites and web applications, from focused landing pages to complex product interfaces."
+	path={siteConfig.pages.webDevelopment}
+>
+	<Header />
+
+	<main class="pt-32 pb-24 px-6">
+		<article class="max-w-5xl mx-auto space-y-16">
+			<header class="max-w-4xl space-y-6">
+				<a href="/#services" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors">
+					<span aria-hidden="true">←</span>
+					Services
+				</a>
+				<div class="space-y-5">
+					<p class="text-sm uppercase tracking-[0.2em] text-blue-300">Web development</p>
+					<h1 class="text-4xl md:text-6xl font-light tracking-tight">Websites and web applications built around their users</h1>
+					<p class="max-w-3xl text-lg md:text-xl text-zinc-400 leading-relaxed">
+						Harmony & Design develops responsive websites and web applications, from a focused landing page to a product with multiple views and workflows.
+					</p>
+				</div>
+			</header>
+
+			<section class="grid md:grid-cols-3 gap-5">
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Websites</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Clear, responsive pages that explain a service, present a brand, and help visitors take the next step.</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Web applications</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Interactive product experiences that organize information and support real workflows.</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Technical foundations</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Responsive design, accessibility, performance, search fundamentals, and analytics considered throughout the work.</p>
+				</div>
+			</section>
+
+			<section class="grid md:grid-cols-[0.8fr_1.2fr] gap-12 border-t border-white/10 pt-10">
+				<div class="space-y-3">
+					<h2 class="text-2xl md:text-3xl font-light">How a web project moves</h2>
+					<p class="text-zinc-400 leading-relaxed">The process connects the problem to the finished product.</p>
+				</div>
+				<ol class="grid sm:grid-cols-2 gap-6">
+					<li class="space-y-2"><span class="text-xs uppercase tracking-widest text-blue-300">01 · Discovery</span><p class="text-sm text-zinc-400 leading-relaxed">Clarify the audience, project goals, and constraints before choosing a direction.</p></li>
+					<li class="space-y-2"><span class="text-xs uppercase tracking-widest text-blue-300">02 · Strategy</span><p class="text-sm text-zinc-400 leading-relaxed">Set a roadmap that connects the user experience with the technical needs.</p></li>
+					<li class="space-y-2"><span class="text-xs uppercase tracking-widest text-blue-300">03 · Creation</span><p class="text-sm text-zinc-400 leading-relaxed">Build, review, and refine the experience with care for detail and usability.</p></li>
+					<li class="space-y-2"><span class="text-xs uppercase tracking-widest text-blue-300">04 · Delivery</span><p class="text-sm text-zinc-400 leading-relaxed">Test, launch, and improve the product after release.</p></li>
+				</ol>
+			</section>
+
+			<section class="grid md:grid-cols-2 gap-12 border-t border-white/10 pt-10">
+				<div class="space-y-5">
+					<h2 class="text-2xl md:text-3xl font-light">Tools chosen for the project</h2>
+					<p class="text-zinc-400 leading-relaxed">The current web toolkit includes React, Next.js, Astro, Tailwind CSS, and TypeScript. The right choices depend on the product and the people who will use it.</p>
+				</div>
+				<div class="space-y-5">
+					<h2 class="text-2xl md:text-3xl font-light">Selected examples</h2>
+					<ul class="space-y-4 text-zinc-400">
+						<li><a href={siteConfig.pages.tourpro} class="text-white hover:text-blue-300 transition-colors">TourPro</a><span> — tour management software made by Harmony and Design Inc.</span></li>
+						<li><a href="/#work" class="text-white hover:text-blue-300 transition-colors">Wireshark and Food of Love Records</a><span> — website work for open-source software and a record label.</span></li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="border-t border-white/10 pt-10 space-y-6">
+				<h2 class="text-2xl md:text-3xl font-light">Common questions</h2>
+				<div class="grid md:grid-cols-2 gap-8">
+					<div class="space-y-2">
+						<h3 class="text-lg font-light">What kinds of web projects do you take on?</h3>
+						<p class="text-sm text-zinc-400 leading-relaxed">Work ranges from landing pages and brand websites to web applications with more involved user workflows.</p>
+					</div>
+					<div class="space-y-2">
+						<h3 class="text-lg font-light">What technologies do you use?</h3>
+						<p class="text-sm text-zinc-400 leading-relaxed">The current toolkit includes React, Next.js, Astro, Tailwind CSS, and TypeScript. The project needs guide the choice.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-white/10 pt-10">
+				<div class="space-y-2">
+					<h2 class="text-2xl font-light">Need a website or web application?</h2>
+					<p class="text-zinc-400">Tell us what you want the product to do.</p>
+				</div>
+				<a href={`mailto:${siteConfig.email}`} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 hover:bg-zinc-200 transition-colors">Discuss a web project</a>
+			</section>
+		</article>
+	</main>
+
+	<Footer />
+</SiteLayout>

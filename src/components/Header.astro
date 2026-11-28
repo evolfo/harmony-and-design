@@ -16,16 +16,17 @@ import { siteConfig } from '../config/site'
         <img src="/logo.svg" alt="Harmony & Design" class="relative w-full h-full" />
       </div>
       <div class="relative">
-        <h1 class="relative text-lg font-light tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+        <span class="relative text-lg font-light tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
           Harmony & Design
-        </h1>
+        </span>
       </div>
     </a>
 
-    <nav class="hidden md:flex items-center gap-8">
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
       <a href={siteConfig.nav.services} class="text-sm text-zinc-400 hover:text-white transition-colors duration-300">Services</a>
       <a href={siteConfig.nav.process} class="text-sm text-zinc-400 hover:text-white transition-colors duration-300">Process</a>
       <a href={siteConfig.nav.work} class="text-sm text-zinc-400 hover:text-white transition-colors duration-300">Work</a>
+      <a href={siteConfig.nav.about} class="text-sm text-zinc-400 hover:text-white transition-colors duration-300">About</a>
     </nav>
 
     <a
@@ -36,6 +37,13 @@ import { siteConfig } from '../config/site'
       <span class="relative text-zinc-300 group-hover:text-white transition-colors duration-300">Get in touch</span>
     </a>
   </div>
+
+  <nav class="relative flex md:hidden items-center justify-center gap-6 border-t border-white/5 px-6 py-3" aria-label="Mobile navigation">
+    <a href={siteConfig.nav.services} class="text-xs text-zinc-400 hover:text-white transition-colors duration-300">Services</a>
+    <a href={siteConfig.nav.process} class="text-xs text-zinc-400 hover:text-white transition-colors duration-300">Process</a>
+    <a href={siteConfig.nav.work} class="text-xs text-zinc-400 hover:text-white transition-colors duration-300">Work</a>
+    <a href={siteConfig.nav.about} class="text-xs text-zinc-400 hover:text-white transition-colors duration-300">About</a>
+  </nav>
 </header>
 
 <script>

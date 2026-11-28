@@ -1,0 +1,96 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import { siteConfig } from '../../config/site'
+---
+
+<SiteLayout
+	title="Music Composition for Film, Media & Brands | Harmony & Design"
+	description="Original music composition and sound design for film, media, games, podcasts, brands, and digital products."
+	path={siteConfig.pages.musicComposition}
+	image="https://resources.tidal.com/images/9671eed6/0302/4293/b047/910938327c42/1280x1280.jpg"
+	imageAlt="Memoire album cover"
+>
+	<Header />
+
+	<main class="pt-32 pb-24 px-6">
+		<article class="max-w-5xl mx-auto space-y-16">
+			<header class="max-w-4xl space-y-6">
+				<a href="/#services" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors">
+					<span aria-hidden="true">←</span>
+					Services
+				</a>
+				<div class="space-y-5">
+					<p class="text-sm uppercase tracking-[0.2em] text-purple-300">Music composition</p>
+					<h1 class="text-4xl md:text-6xl font-light tracking-tight">Original music for film, games, podcasts, and brands</h1>
+					<p class="max-w-3xl text-lg md:text-xl text-zinc-400 leading-relaxed">
+						Harmony & Design composes original scores, themes, and soundscapes to support the mood and identity of a project.
+					</p>
+				</div>
+			</header>
+
+			<section class="grid md:grid-cols-3 gap-5">
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Film and media</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Cinematic scoring and original themes shaped around a story, scene, or sequence.</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Games and podcasts</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Soundtracks, podcast themes, and audio that gives a project a distinct atmosphere.</p>
+				</div>
+				<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3">
+					<h2 class="text-xl font-light">Brands and products</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Brand audio and sound design for experiences that need a recognizable voice beyond visuals.</p>
+				</div>
+			</section>
+
+			<section class="grid md:grid-cols-[1fr_0.9fr] gap-12 border-t border-white/10 pt-10">
+				<div class="space-y-5">
+					<p class="text-sm uppercase tracking-[0.2em] text-zinc-500">Selected music</p>
+					<h2 class="text-2xl md:text-3xl font-light">Memoire</h2>
+					<p class="text-zinc-400 leading-relaxed">
+						An intimate album blending original melodies, classical harmonies, and improvisational jazz. Recorded with a live quartet, it features the recorder in a setting that moves between jazz and world music.
+					</p>
+					<a href="https://orcd.co/memoire" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white transition-colors">
+						Listen to Memoire
+						<span aria-hidden="true">↗</span>
+					</a>
+				</div>
+				<div class="rounded-3xl border border-white/10 bg-gradient-to-br from-purple-500/10 to-zinc-900/50 p-8 md:p-10 space-y-5">
+					<h2 class="text-xl font-light">A clear creative process</h2>
+					<ol class="space-y-4 text-sm text-zinc-400">
+						<li><strong class="font-medium text-white">Listen.</strong> Understand the brief, audience, and emotional direction.</li>
+						<li><strong class="font-medium text-white">Shape.</strong> Agree on a musical direction that fits the project.</li>
+						<li><strong class="font-medium text-white">Compose.</strong> Develop, review, and refine the music with the project in view.</li>
+						<li><strong class="font-medium text-white">Deliver.</strong> Prepare the finished composition for its intended use.</li>
+					</ol>
+				</div>
+			</section>
+
+			<section class="border-t border-white/10 pt-10 space-y-6">
+				<h2 class="text-2xl md:text-3xl font-light">Common questions</h2>
+				<div class="grid md:grid-cols-2 gap-8">
+					<div class="space-y-2">
+						<h3 class="text-lg font-light">What kinds of projects can you compose for?</h3>
+						<p class="text-sm text-zinc-400 leading-relaxed">Current specialties include film and media, brand audio, game soundtracks, podcast themes, custom scores, and sound design.</p>
+					</div>
+					<div class="space-y-2">
+						<h3 class="text-lg font-light">Where can I hear an example?</h3>
+						<p class="text-sm text-zinc-400 leading-relaxed">Listen to Memoire, a live quartet album blending original melodies, classical harmony, and improvisational jazz.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-white/10 pt-10">
+				<div class="space-y-2">
+					<h2 class="text-2xl font-light">Need original music for a project?</h2>
+					<p class="text-zinc-400">Share the brief and the sound you have in mind.</p>
+				</div>
+				<a href={`mailto:${siteConfig.email}`} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 hover:bg-zinc-200 transition-colors">Discuss a music project</a>
+			</section>
+		</article>
+	</main>
+
+	<Footer />
+</SiteLayout>

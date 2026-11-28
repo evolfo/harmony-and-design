@@ -1,0 +1,105 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import Header from '../../components/Header.astro'
+import Footer from '../../components/Footer.astro'
+import { siteConfig } from '../../config/site'
+---
+
+<SiteLayout
+	title="TourPro Case Study | Harmony & Design"
+	description="TourPro is tour management software made by Harmony and Design Inc. See how it brings schedules, travel, crew access, guest lists, and day sheets together."
+	path={siteConfig.pages.tourpro}
+	image="/images/portfolio/tourpro.jpg"
+	imageAlt="TourPro tour schedule and logistics dashboard"
+	ogType="article"
+>
+	<Header />
+
+	<main class="pt-32 pb-24 px-6">
+		<article class="max-w-5xl mx-auto space-y-16">
+			<header class="max-w-4xl space-y-6">
+				<a href="/#work" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors">
+					<span aria-hidden="true">←</span>
+					Selected work
+				</a>
+				<div class="space-y-5">
+					<p class="text-sm uppercase tracking-[0.2em] text-emerald-300">Web application · Tour management</p>
+					<h1 class="text-4xl md:text-6xl font-light tracking-tight">TourPro: tour management software made by Harmony & Design</h1>
+					<p class="max-w-3xl text-lg md:text-xl text-zinc-400 leading-relaxed">
+						TourPro is software for tour managers, production managers, artists, and touring crews. Harmony and Design Inc makes the product, which keeps daily schedules, travel, team information, and day sheets together.
+					</p>
+					<a href="https://www.tourpro.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-emerald-300 hover:text-white transition-colors">
+						Visit TourPro
+						<span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</header>
+
+			<figure class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
+				<img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1200" height="675" loading="eager" decoding="async" class="w-full aspect-video object-cover object-top" />
+				<figcaption class="px-5 py-3 text-sm text-zinc-500">TourPro, a tour management product made by Harmony and Design Inc.</figcaption>
+			</figure>
+
+			<section class="grid sm:grid-cols-3 gap-6 border-y border-white/10 py-8">
+				<div><h2 class="text-xs uppercase tracking-widest text-zinc-500">Product</h2><p class="mt-2 text-white">Tour management software</p></div>
+				<div><h2 class="text-xs uppercase tracking-widest text-zinc-500">For</h2><p class="mt-2 text-white">Tour and production teams</p></div>
+				<div><h2 class="text-xs uppercase tracking-widest text-zinc-500">Made by</h2><p class="mt-2 text-white">Harmony and Design Inc</p></div>
+			</section>
+
+			<section class="grid md:grid-cols-[0.8fr_1.2fr] gap-12">
+				<div class="space-y-4">
+					<p class="text-sm uppercase tracking-[0.2em] text-zinc-500">The problem</p>
+					<h2 class="text-2xl md:text-3xl font-light">Keep a moving tour in one shared system</h2>
+				</div>
+				<div class="space-y-5 text-zinc-400 leading-relaxed">
+					<p>
+						Tour dates move, and details spread across spreadsheets, static day sheets, and group chats. TourPro's product story starts with that familiar problem: one change can leave the rest of the plan out of sync.
+					</p>
+					<p>
+						TourPro keeps the working schedule as the shared record. The day’s travel, contacts, notes, and updates stay connected to that date, so teams can find the information they need from the same place.
+					</p>
+				</div>
+			</section>
+
+			<section class="space-y-8 border-t border-white/10 pt-10">
+				<div class="max-w-3xl space-y-4">
+					<p class="text-sm uppercase tracking-[0.2em] text-emerald-300">What TourPro brings together</p>
+					<h2 class="text-2xl md:text-3xl font-light">A tour’s daily operations, organized by date</h2>
+					<p class="text-zinc-400 leading-relaxed">The public product includes connected workflows for the people who plan and run a tour.</p>
+				</div>
+				<div class="grid md:grid-cols-2 gap-5">
+					<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3"><h3 class="text-xl font-light">Schedules and day sheets</h3><p class="text-sm text-zinc-400 leading-relaxed">View shows, travel, notes, and contacts on one schedule. Generate day sheets from the current plan.</p></div>
+					<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3"><h3 class="text-xl font-light">Travel and hotels</h3><p class="text-sm text-zinc-400 leading-relaxed">Keep flights, hotels, ground moves, confirmations, and rooming information beside the dates they belong to.</p></div>
+					<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3"><h3 class="text-xl font-light">Crew and guest lists</h3><p class="text-sm text-zinc-400 leading-relaxed">Invite crew by role, manage guest requests, and control which people can see sensitive tour details.</p></div>
+					<div class="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-3"><h3 class="text-xl font-light">Documents and updates</h3><p class="text-sm text-zinc-400 leading-relaxed">Attach notes and documents to the tour, then send updates when plans change.</p></div>
+				</div>
+			</section>
+
+			<section class="grid md:grid-cols-2 gap-12 border-t border-white/10 pt-10">
+				<div class="space-y-4">
+					<h2 class="text-2xl md:text-3xl font-light">Who makes TourPro?</h2>
+					<p class="text-zinc-400 leading-relaxed">TourPro is made by Harmony and Design Inc. Its About page identifies Angelo Spampinato as the founder and dates the product to 2025.</p>
+					<a href="https://www.tourpro.app/about" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-emerald-300 hover:text-white transition-colors">Read TourPro's About page <span aria-hidden="true">↗</span></a>
+				</div>
+				<div class="rounded-3xl border border-white/10 bg-white/[0.03] p-8 space-y-4">
+					<h2 class="text-xl font-light">Related work</h2>
+					<p class="text-sm text-zinc-400 leading-relaxed">Explore the studio’s web development service and other selected website work.</p>
+					<div class="flex flex-wrap gap-5 text-sm">
+						<a href={siteConfig.pages.webDevelopment} class="text-white hover:text-emerald-300 transition-colors">Web development</a>
+						<a href="/#work" class="text-white hover:text-emerald-300 transition-colors">More selected work</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-white/10 pt-10">
+				<div class="space-y-2">
+					<h2 class="text-2xl font-light">Building a web product?</h2>
+					<p class="text-zinc-400">Talk with Harmony & Design about your project.</p>
+				</div>
+				<a href={`mailto:${siteConfig.email}`} class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 hover:bg-zinc-200 transition-colors">Discuss a project</a>
+			</section>
+		</article>
+	</main>
+
+	<Footer />
+</SiteLayout>

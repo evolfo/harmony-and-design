@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://harmonyand.design',
   vite: {
     plugins: [tailwindcss()]
   }

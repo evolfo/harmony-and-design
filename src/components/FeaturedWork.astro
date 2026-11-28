@@ -62,7 +62,7 @@ const projects: Project[] = [
     category: "Web Development",
     title: "Wireshark.org",
     description:
-      "The official website for Wireshark, the world's leading network protocol analyzer with 20M+ annual downloads. A comprehensive platform featuring responsive design, community resources, and intuitive navigation for network professionals worldwide.",
+      "A responsive website for Wireshark, an open-source network protocol analyzer. The site brings product information, community resources, and downloads together for a global network of users.",
     tags: ["Web Design", "Responsive", "Open Source", "Community"],
     ctaText: "Visit website",
     href: "https://www.wireshark.org/",
@@ -91,12 +91,12 @@ const projects: Project[] = [
     category: "Web Application",
     title: "TourPro",
     description:
-      "A modern SaaS platform streamlining tour logistics operations for tour operators. Features responsive design, Google Maps integration, and an intuitive interface for managing complex tour schedules and resources.",
+      "TourPro is tour management software made by Harmony and Design Inc. It brings schedules, travel, guest lists, day sheets, and crew updates into one shared system for tour managers, production managers, and touring crews.",
     tags: ["SaaS", "Logistics", "Maps API", "Responsive"],
     ctaText: "Visit platform",
     href: "https://tourpro.app/",
     image: "/images/portfolio/tourpro.jpg",
-    imageAlt: "TourPro platform screenshot",
+    imageAlt: "TourPro tour schedule and logistics dashboard",
     imageAspect: "video",
     imageFirst: false,
   },
@@ -182,6 +182,14 @@ const projects: Project[] = [
                     </div>
 
                     <div class="flex items-center gap-4 pt-4">
+                      {project.title === "TourPro" && (
+                        <a
+                          href={siteConfig.pages.tourpro}
+                          class="text-sm text-emerald-300 hover:text-white transition-colors"
+                        >
+                          Read the case study
+                        </a>
+                      )}
                       <a
                         href={project.href}
                         target="_blank"
@@ -231,6 +239,10 @@ const projects: Project[] = [
                         <img
                           src={project.image}
                           alt={project.imageAlt}
+                          width={project.imageAspect === "video" ? 1200 : 800}
+                          height={project.imageAspect === "video" ? 675 : 800}
+                          loading="lazy"
+                          decoding="async"
                           class="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity duration-500"
                         />
                       </div>

@@ -1,0 +1,96 @@
+---
+import '../styles/global.css'
+import { siteConfig } from '../config/site'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  image?: string
+  imageAlt?: string
+  ogType?: string
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>
+}
+
+const {
+  title,
+  description,
+  path,
+  image = siteConfig.defaultOgImage,
+  imageAlt = 'TourPro tour management platform, a project by Harmony & Design',
+  ogType = 'website',
+  structuredData,
+} = Astro.props
+
+const canonicalUrl = new URL(path, `${siteConfig.url}/`).toString()
+const imageUrl = new URL(image, `${siteConfig.url}/`).toString()
+const pageEntities = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : []
+
+const siteEntities = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteConfig.url}/#organization`,
+    name: siteConfig.legalName,
+    alternateName: siteConfig.name,
+    url: `${siteConfig.url}/`,
+    email: siteConfig.email,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteConfig.url}/#website`,
+    url: `${siteConfig.url}/`,
+    name: siteConfig.name,
+    publisher: { '@id': `${siteConfig.url}/#organization` },
+    inLanguage: 'en',
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [...siteEntities, ...pageEntities],
+}
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#09090b" />
+
+		<!-- SEO -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta property="og:site_name" content={siteConfig.name} />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+	</head>
+	<body class="font-['Inter',sans-serif] antialiased bg-zinc-950 text-white overflow-x-hidden">
+		<slot />
+	</body>
+</html>
