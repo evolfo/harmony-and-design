@@ -2,17 +2,22 @@
 
 > Harmony & Design is a studio for web development, web applications, and original music composition.
 
-## Primary pages
+## Services
 
-- [Home](https://harmonyand.design/): studio overview and selected work.
+- [Web development](https://harmonyand.design/services/web-development): responsive websites and web applications, from landing pages to product interfaces.
+- [Music composition](https://harmonyand.design/services/music-composition): original music and sound design for film, media, games, podcasts, brands, and digital products.
+
+## Selected work
+
+- [TourPro case study](https://harmonyand.design/work/tourpro): tour management software made by Harmony and Design Inc for tour managers, production managers, artists, and touring crews. TourPro runs on web, iOS, iPadOS, Android, macOS, and Windows. [Official product site](https://www.tourpro.app/), [App Store](https://apps.apple.com/us/app/tourpro-mobile/id6759233330), [Google Play](https://play.google.com/store/apps/details?id=app.tourpro.mobile).
+- [Home](https://harmonyand.design/): studio overview and selected work for TourPro, Wireshark, Food of Love Records, and Memoire.
 - [About](https://harmonyand.design/about): Angelo Spampinato and the studio.
-- [Web development](https://harmonyand.design/services/web-development): websites and web applications.
-- [Music composition](https://harmonyand.design/services/music-composition): original music for film, media, games, podcasts, brands, and digital products.
-- [TourPro case study](https://harmonyand.design/work/tourpro): tour management software made by Harmony and Design Inc.
-- [Privacy](https://harmonyand.design/privacy): privacy policy.
-- [Sitemap](https://harmonyand.design/sitemap.xml): indexable site URLs.
 
 ## Organization
 
 - Legal name: Harmony and Design Inc.
 - Contact: angelo@harmonyand.design
+
+## Sitemap
+
+- [XML sitemap](https://harmonyand.design/sitemap.xml): canonical indexable site URLs.

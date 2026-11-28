@@ -13,6 +13,28 @@ import { siteConfig } from '../../config/site'
 	image="/images/portfolio/tourpro.jpg"
 	imageAlt="TourPro tour schedule and logistics dashboard"
 	ogType="article"
+	structuredData={{
+		'@type': 'SoftwareApplication',
+		'@id': `${siteConfig.url}${siteConfig.pages.tourpro}#application`,
+		name: 'TourPro',
+		applicationCategory: 'BusinessApplication',
+		applicationSubCategory: 'Tour management software',
+		description: 'Tour management software for schedules, travel, crew access, guest lists, documents, and day sheets.',
+		url: 'https://www.tourpro.app/',
+		image: `${siteConfig.url}/images/portfolio/tourpro.jpg`,
+		operatingSystem: ['iOS', 'iPadOS', 'Android', 'macOS', 'Windows'],
+		installUrl: [
+			'https://apps.apple.com/us/app/tourpro-mobile/id6759233330',
+			'https://play.google.com/store/apps/details?id=app.tourpro.mobile',
+		],
+		featureList: [
+			'Schedules and day sheets',
+			'Travel and hotels',
+			'Crew and guest lists',
+			'Documents and updates',
+		],
+		creator: { '@id': `${siteConfig.url}/#organization` },
+	}}
 >
 	<Header />
 
