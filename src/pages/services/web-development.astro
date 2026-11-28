@@ -70,12 +70,36 @@ import { siteConfig } from '../../config/site'
 					<h2 class="text-2xl md:text-3xl font-light">Tools chosen for the project</h2>
 					<p class="text-zinc-400 leading-relaxed">The current web toolkit includes React, Next.js, Astro, Tailwind CSS, and TypeScript. The right choices depend on the product and the people who will use it.</p>
 				</div>
-				<div class="space-y-5">
-					<h2 class="text-2xl md:text-3xl font-light">Selected examples</h2>
-					<ul class="space-y-4 text-zinc-400">
-						<li><a href={siteConfig.pages.tourpro} class="text-white hover:text-blue-300 transition-colors">TourPro</a><span> — tour management software made by Harmony and Design Inc.</span></li>
-						<li><a href="/#work" class="text-white hover:text-blue-300 transition-colors">Wireshark and Food of Love Records</a><span> — website work for open-source software and a record label.</span></li>
-					</ul>
+				<div class="space-y-6">
+					<div class="space-y-3">
+						<h2 class="text-2xl md:text-3xl font-light">Selected web work</h2>
+						<p class="text-zinc-400 leading-relaxed">Examples range from a multi-platform product to a record-label website.</p>
+					</div>
+					<div class="grid sm:grid-cols-2 gap-5">
+						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<a href={siteConfig.pages.tourpro} aria-label="Read the TourPro case study">
+								<img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
+							</a>
+							<div class="space-y-3 p-5">
+								<h3 class="text-lg font-medium text-white">TourPro</h3>
+								<p class="text-sm text-zinc-400 leading-relaxed">A tour-management product by Harmony and Design Inc, with schedules, travel, crew details, and day sheets in one shared system.</p>
+								<div class="flex flex-wrap gap-4 text-sm">
+									<a href={siteConfig.pages.tourpro} class="text-blue-300 hover:text-white transition-colors">Read case study</a>
+									<a href="https://www.tourpro.app/" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-white transition-colors">Visit TourPro</a>
+								</div>
+							</div>
+						</article>
+						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<a href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Food of Love Records">
+								<img src="/images/portfolio/food-of-love-records.jpg" alt="Screenshot of the Food of Love Records website" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
+							</a>
+							<div class="space-y-3 p-5">
+								<h3 class="text-lg font-medium text-white">Food of Love Records</h3>
+								<p class="text-sm text-zinc-400 leading-relaxed">Website work for a record label, organized around its releases, artists, and artwork.</p>
+								<a href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm text-blue-300 hover:text-white transition-colors">Visit website</a>
+							</div>
+						</article>
+					</div>
 				</div>
 			</section>
 
