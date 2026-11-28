@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css'
+import SiteLayout from '../layouts/SiteLayout.astro'
 import Header from '../components/Header.astro'
 import Hero from '../components/Hero.astro'
 import Services from '../components/Services.astro'
@@ -8,39 +8,21 @@ import FeaturedWork from '../components/FeaturedWork.astro'
 import Footer from '../components/Footer.astro'
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="generator" content={Astro.generator} />
+<SiteLayout
+	title="Web Development & Music Composition | Harmony & Design"
+	description="Harmony & Design builds websites and web applications, and composes original music for film, media, brands, games, podcasts, and digital products."
+	path="/"
+	image="/images/portfolio/tourpro.jpg"
+	imageAlt="TourPro tour management software, selected work by Harmony & Design"
+>
+	<Header />
 
-		<!-- SEO -->
-		<title>Harmony & Design — Web Development & Music Composition</title>
-		<meta name="description" content="Crafting digital experiences and sonic landscapes. Modern web development and original music composition for brands, films, and digital products." />
-		<meta name="keywords" content="web development, music composition, React, Next.js, Astro, film scoring, brand audio, interactive experiences" />
+	<main>
+		<Hero />
+		<Services />
+		<Process />
+		<FeaturedWork />
+	</main>
 
-		<!-- Open Graph -->
-		<meta property="og:title" content="Harmony & Design — Web Development & Music Composition" />
-		<meta property="og:description" content="Crafting digital experiences and sonic landscapes." />
-		<meta property="og:type" content="website" />
-
-		<!-- Fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-	</head>
-	<body class="font-['Inter',sans-serif] antialiased bg-zinc-950 text-white overflow-x-hidden">
-		<Header />
-
-		<main>
-			<Hero />
-			<Services />
-			<Process />
-			<FeaturedWork />
-		</main>
-
-		<Footer />
-	</body>
-</html>
+	<Footer />
+</SiteLayout>
