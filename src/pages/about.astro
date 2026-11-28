@@ -20,6 +20,11 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 		name: 'Angelo Spampinato',
 		url: canonicalUrl,
 		description: 'Angelo Spampinato works across web development, software, and music composition through Harmony & Design.',
+		sameAs: [
+			'https://www.linkedin.com/in/angelo-spampinato/',
+			'https://github.com/evolfo',
+			'https://spampinato.dev/',
+		],
 		knowsAbout: ['Web development', 'Web applications', 'Music composition'],
 		worksFor: { '@id': `${siteConfig.url}/#organization` },
 	}}
@@ -63,6 +68,14 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 						<div>
 							<dt class="text-sm text-zinc-500">Work</dt>
 							<dd class="mt-1 text-white">Web development and original music</dd>
+						</div>
+						<div>
+							<dt class="text-sm text-zinc-500">Profiles</dt>
+							<dd class="mt-1 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+								<a href="https://www.linkedin.com/in/angelo-spampinato/" target="_blank" rel="me noopener noreferrer" class="text-blue-300 hover:text-white transition-colors">LinkedIn</a>
+								<a href="https://github.com/evolfo" target="_blank" rel="me noopener noreferrer" class="text-blue-300 hover:text-white transition-colors">GitHub</a>
+								<a href="https://spampinato.dev/" target="_blank" rel="me noopener noreferrer" class="text-blue-300 hover:text-white transition-colors">Portfolio</a>
+							</dd>
 						</div>
 						<div>
 							<dt class="text-sm text-zinc-500">Contact</dt>
