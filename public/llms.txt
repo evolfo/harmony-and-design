@@ -1,0 +1,18 @@
+# Harmony & Design
+
+> Harmony & Design is a studio for web development, web applications, and original music composition.
+
+## Primary pages
+
+- [Home](https://harmonyand.design/): studio overview and selected work.
+- [About](https://harmonyand.design/about): Angelo Spampinato and the studio.
+- [Web development](https://harmonyand.design/services/web-development): websites and web applications.
+- [Music composition](https://harmonyand.design/services/music-composition): original music for film, media, games, podcasts, brands, and digital products.
+- [TourPro case study](https://harmonyand.design/work/tourpro): tour management software made by Harmony and Design Inc.
+- [Privacy](https://harmonyand.design/privacy): privacy policy.
+- [Sitemap](https://harmonyand.design/sitemap.xml): indexable site URLs.
+
+## Organization
+
+- Legal name: Harmony and Design Inc.
+- Contact: angelo@harmonyand.design

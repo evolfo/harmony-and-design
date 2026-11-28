@@ -11,6 +11,8 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 	title="About Angelo Spampinato & Harmony & Design"
 	description="Harmony & Design is a studio for web development and original music composition. Learn about Angelo Spampinato and TourPro."
 	path={siteConfig.pages.about}
+	image="/images/portfolio/tourpro.jpg"
+	imageAlt="TourPro tour management software, selected work by Harmony & Design"
 	structuredData={{
 		'@type': 'Person',
 		'@id': `${canonicalUrl}#angelo-spampinato`,
@@ -18,6 +20,7 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 		url: canonicalUrl,
 		description: 'Angelo Spampinato works across web development, software, and music composition through Harmony & Design.',
 		knowsAbout: ['Web development', 'Web applications', 'Music composition'],
+		worksFor: { '@id': `${siteConfig.url}/#organization` },
 	}}
 >
 	<Header />

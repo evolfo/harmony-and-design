@@ -9,6 +9,17 @@ import { siteConfig } from '../../config/site'
 	title="Web Development for Websites & Applications | Harmony & Design"
 	description="Harmony & Design develops responsive websites and web applications, from focused landing pages to complex product interfaces."
 	path={siteConfig.pages.webDevelopment}
+	image="/images/portfolio/food-of-love-records.jpg"
+	imageAlt="Food of Love Records website designed by Harmony & Design"
+	structuredData={{
+		'@type': 'Service',
+		'@id': `${siteConfig.url}${siteConfig.pages.webDevelopment}#service`,
+		name: 'Web development',
+		serviceType: 'Website and web application development',
+		description: 'Harmony & Design develops responsive websites and web applications, from focused landing pages to complex product interfaces.',
+		url: `${siteConfig.url}${siteConfig.pages.webDevelopment}`,
+		provider: { '@id': `${siteConfig.url}/#organization` },
+	}}
 >
 	<Header />
 

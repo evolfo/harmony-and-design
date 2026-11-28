@@ -16,32 +16,36 @@ const {
   title,
   description,
   path,
-  image = siteConfig.defaultOgImage,
-  imageAlt = 'TourPro tour management platform, a project by Harmony & Design',
+  image,
+  imageAlt = siteConfig.name,
   ogType = 'website',
   structuredData,
 } = Astro.props
 
 const canonicalUrl = new URL(path, `${siteConfig.url}/`).toString()
-const imageUrl = new URL(image, `${siteConfig.url}/`).toString()
+const imageUrl = image ? new URL(image, `${siteConfig.url}/`).toString() : undefined
+const organizationId = `${siteConfig.url}/#organization`
+const websiteId = `${siteConfig.url}/#website`
 const pageEntities = structuredData
   ? Array.isArray(structuredData)
     ? structuredData
     : [structuredData]
   : []
+const mainEntity = pageEntities.find((entity) => typeof entity['@id'] === 'string')
 
 const siteEntities = [
   {
     '@type': 'Organization',
-    '@id': `${siteConfig.url}/#organization`,
-    name: siteConfig.legalName,
-    alternateName: siteConfig.name,
+    '@id': organizationId,
+    name: siteConfig.name,
+    alternateName: siteConfig.legalName,
+    legalName: siteConfig.legalName,
     url: `${siteConfig.url}/`,
     email: siteConfig.email,
   },
   {
     '@type': 'WebSite',
-    '@id': `${siteConfig.url}/#website`,
+    '@id': websiteId,
     url: `${siteConfig.url}/`,
     name: siteConfig.name,
     publisher: { '@id': `${siteConfig.url}/#organization` },
@@ -49,9 +53,22 @@ const siteEntities = [
   },
 ]
 
+const pageEntity = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { '@id': websiteId },
+  publisher: { '@id': organizationId },
+  inLanguage: 'en',
+  ...(imageUrl ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl } } : {}),
+  ...(mainEntity ? { mainEntity: { '@id': mainEntity['@id'] } } : {}),
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [...siteEntities, ...pageEntities],
+  '@graph': [...siteEntities, pageEntity, ...pageEntities],
 }
 ---
 
@@ -74,15 +91,15 @@ const jsonLd = {
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:image" content={imageUrl} />
-		<meta property="og:image:alt" content={imageAlt} />
+		{imageUrl && <meta property="og:image" content={imageUrl} />}
+		{imageUrl && <meta property="og:image:alt" content={imageAlt} />}
 		<meta property="og:site_name" content={siteConfig.name} />
 		<meta property="og:locale" content="en_US" />
-		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={imageUrl} />
-		<meta name="twitter:image:alt" content={imageAlt} />
+		{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+		{imageUrl && <meta name="twitter:image:alt" content={imageAlt} />}
 
 		<!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
