@@ -1,0 +1,22 @@
+---
+import { getBreadcrumbs } from '../config/breadcrumbs'
+
+const items = getBreadcrumbs(Astro.url.pathname)
+---
+
+{items.length > 0 && (
+  <nav aria-label="Breadcrumb" class="text-sm text-zinc-400">
+    <ol class="flex flex-wrap items-center gap-2">
+      {items.map((item, index) => (
+        <li class="inline-flex items-center gap-2">
+          {index > 0 && <span aria-hidden="true">/</span>}
+          {index === items.length - 1 ? (
+            <span aria-current="page" class="text-zinc-400">{item.name}</span>
+          ) : (
+            <a href={item.path} class="transition-colors hover:text-white">{item.name}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

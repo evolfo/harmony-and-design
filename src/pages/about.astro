@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro'
 import Header from '../components/Header.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
 import Footer from '../components/Footer.astro'
 import { siteConfig } from '../config/site'
 
@@ -27,11 +28,8 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 
 	<main class="pt-32 pb-24 px-6">
 		<article class="max-w-4xl mx-auto space-y-16">
+			<Breadcrumbs />
 			<header class="space-y-6">
-				<a href="/" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors">
-					<span aria-hidden="true">←</span>
-					Harmony & Design
-				</a>
 				<div class="space-y-5">
 					<p class="text-sm uppercase tracking-[0.2em] text-zinc-500">About</p>
 					<h1 class="text-4xl md:text-6xl font-light tracking-tight">Software, websites, and music by Angelo Spampinato</h1>

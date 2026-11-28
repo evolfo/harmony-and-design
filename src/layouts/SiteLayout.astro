@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import { siteConfig } from '../config/site'
+import { getBreadcrumbs } from '../config/breadcrumbs'
 
 interface Props {
   title: string
@@ -24,6 +25,8 @@ const {
 
 const canonicalUrl = new URL(path, `${siteConfig.url}/`).toString()
 const imageUrl = image ? new URL(image, `${siteConfig.url}/`).toString() : undefined
+const breadcrumbItems = getBreadcrumbs(path)
+const breadcrumbId = `${canonicalUrl}#breadcrumb`
 const organizationId = `${siteConfig.url}/#organization`
 const websiteId = `${siteConfig.url}/#website`
 const pageEntities = structuredData
@@ -77,11 +80,25 @@ const pageEntity = {
   inLanguage: 'en',
   ...(imageUrl ? { primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl } } : {}),
   ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
+  ...(breadcrumbItems.length > 1 ? { breadcrumb: { '@id': breadcrumbId } } : {}),
 }
+
+const breadcrumbEntity = breadcrumbItems.length > 1
+  ? {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: breadcrumbItems.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.path, `${siteConfig.url}/`).toString(),
+      })),
+    }
+  : undefined
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [...siteEntities, pageEntity, ...pageEntities],
+  '@graph': [...siteEntities, pageEntity, ...(breadcrumbEntity ? [breadcrumbEntity] : []), ...pageEntities],
 }
 ---
 
