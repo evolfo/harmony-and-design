@@ -11,12 +11,12 @@
 
 - [TourPro case study](https://harmonyand.design/work/tourpro): tour management software made by Harmony and Design Inc for tour managers, production managers, artists, and touring crews. TourPro runs on web, iOS, iPadOS, Android, macOS, and Windows. [Official product site](https://www.tourpro.app/), [App Store](https://apps.apple.com/us/app/tourpro-mobile/id6759233330), [Google Play](https://play.google.com/store/apps/details?id=app.tourpro.mobile).
 - [Home](https://harmonyand.design/): studio overview and selected work for TourPro, Wireshark, Food of Love Records, and Memoire.
-- [About](https://harmonyand.design/about): founder Angelo Spampinato and the studio.
+- [About](https://harmonyand.design/about): Angelo Spampinato and the studio.
 
 ## Organization
 
 - Legal name: Harmony and Design Inc.
-- Founder: Angelo Spampinato, a Berklee College of Music alumnus and drummer with Iris Lune. [Berklee feature](https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo).
+- TourPro founder Angelo Spampinato is a Berklee College of Music alumnus and drummer with Iris Lune. [TourPro About](https://www.tourpro.app/about) · [Berklee feature](https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo).
 - Contact: angelo@harmonyand.design
 
 ## Sitemap
