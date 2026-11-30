@@ -15,6 +15,7 @@ const selectedWork = [
     ctaText: 'Visit website',
     image: '/images/portfolio/wireshark-1100.webp',
     imageSrcSet: '/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w, /images/portfolio/wireshark-1100.webp 1100w',
+    imageWebpSrcSet: undefined,
     imageAlt: 'Wireshark website homepage',
     imageAspect: 'video',
     imageFirst: false,
@@ -28,6 +29,7 @@ const selectedWork = [
     ctaText: 'Listen to the album',
     image: '/images/portfolio/memoire-1100.webp',
     imageSrcSet: '/images/portfolio/memoire-320.webp 320w, /images/portfolio/memoire-640.webp 640w, /images/portfolio/memoire-1100.webp 1100w',
+    imageWebpSrcSet: undefined,
     imageAlt: 'Memoire album cover',
     imageAspect: 'square',
     imageFirst: true,
@@ -40,6 +42,7 @@ const selectedWork = [
     href: 'https://foodofloverecords.com/',
     ctaText: 'Visit website',
     image: '/images/portfolio/food-of-love-records.jpg',
+    imageWebpSrcSet: '/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w, /images/portfolio/food-of-love-records-1100.webp 1100w',
     imageAlt: 'Food of Love Records website homepage',
     imageAspect: 'video',
     imageFirst: false,
@@ -95,15 +98,22 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
         </div>
 
         <figure class="group relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-zinc-900">
-          <img
-            src="/images/portfolio/tourpro.jpg"
-            alt="TourPro tour schedule and logistics dashboard"
-            width="1200"
-            height="675"
-            loading="eager"
-            decoding="async"
-            class="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025] sm:aspect-video"
-          />
+          <picture class="block">
+            <source
+              type="image/webp"
+              srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w, /images/portfolio/tourpro-1100.webp 1100w"
+              sizes="(min-width: 1216px) 520px, (min-width: 1024px) 45vw, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2.5rem)"
+            />
+            <img
+              src="/images/portfolio/tourpro.jpg"
+              alt="TourPro tour schedule and logistics dashboard"
+              width="1200"
+              height="675"
+              loading="eager"
+              decoding="async"
+              class="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025] sm:aspect-video"
+            />
+          </picture>
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent"></div>
           <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
             <div>
@@ -171,17 +181,26 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
                 </div>
                 <div class:list={["order-1 p-4 sm:p-6", project.imageFirst ? "md:order-1" : "md:order-2"]}>
                   <div class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
-                    <img
-                      src={project.image}
-                      srcset={project.imageSrcSet}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      alt={project.imageAlt}
-                      width={project.imageAspect === 'square' ? 1280 : 1200}
-                      height={project.imageAspect === 'square' ? 1280 : 675}
-                      loading="lazy"
-                      decoding="async"
-                      class:list={["w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]", project.imageAspect === 'square' ? "aspect-square" : "aspect-video"]}
-                    />
+                    <picture class="block">
+                      {project.imageWebpSrcSet && (
+                        <source
+                          type="image/webp"
+                          srcset={project.imageWebpSrcSet}
+                          sizes="(min-width: 1216px) 528px, (min-width: 768px) calc(50vw - 72px), (min-width: 640px) calc(100vw - 6rem), calc(100vw - 4.5rem)"
+                        />
+                      )}
+                      <img
+                        src={project.image}
+                        srcset={project.imageSrcSet}
+                        sizes="(min-width: 1216px) 528px, (min-width: 768px) calc(50vw - 72px), (min-width: 640px) calc(100vw - 6rem), calc(100vw - 4.5rem)"
+                        alt={project.imageAlt}
+                        width={project.imageAspect === 'square' ? 1280 : 1200}
+                        height={project.imageAspect === 'square' ? 1280 : 675}
+                        loading="lazy"
+                        decoding="async"
+                        class:list={["w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]", project.imageAspect === 'square' ? "aspect-square" : "aspect-video"]}
+                      />
+                    </picture>
                   </div>
                 </div>
               </div>
