@@ -50,6 +50,8 @@ interface Project {
   tags: string[];
   ctaText: string;
   href: string;
+  secondaryCtaText?: string;
+  secondaryHref?: string;
   image: string;
   imageSrcSet?: string;
   imageAlt: string;
@@ -75,13 +77,15 @@ const projects: Project[] = [
   },
   {
     theme: "purple",
-    category: "Music Composition",
+    category: "Live Performance",
     title: "Memoire",
     description:
-      "An intimate album blending unique melodies, classical harmonies, and textured improvisational jazz. Live quartet recording capturing raw emotion, vulnerability, and transcendence through virtuosic recorder performance.",
-    tags: ["Jazz", "Classical", "World Music", "Recorder"],
+      "Angelo Spampinato played drums at Tali Rubinstein’s Memoire album-release concert on August 18, 2023.",
+    tags: ["Live Music", "Drums", "Jazz", "Tali Rubinstein"],
     ctaText: "Listen to the album",
     href: "https://orcd.co/memoire",
+    secondaryCtaText: "View show credit",
+    secondaryHref: "https://www.talirubinstein.com/shows",
     image: "/images/portfolio/memoire-1100.webp",
     imageSrcSet: "/images/portfolio/memoire-320.webp 320w, /images/portfolio/memoire-640.webp 640w, /images/portfolio/memoire-1100.webp 1100w",
     imageAlt: "Memoire album cover",
@@ -190,6 +194,17 @@ const projects: Project[] = [
                           class="text-sm text-emerald-300 hover:text-white transition-colors"
                         >
                           Read the case study
+                        </a>
+                      )}
+                      {project.secondaryCtaText && project.secondaryHref && (
+                        <a
+                          href={project.secondaryHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-sm text-zinc-400 hover:text-white transition-colors"
+                        >
+                          {project.secondaryCtaText}
+                          <span aria-hidden="true">↗</span>
                         </a>
                       )}
                       <a
