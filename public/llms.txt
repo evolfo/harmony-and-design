@@ -10,8 +10,8 @@
 ## Selected work
 
 - [TourPro case study](https://harmonyand.design/work/tourpro): tour management software made by Harmony and Design Inc for tour managers, production managers, artists, and touring crews. TourPro runs on web, iOS, iPadOS, Android, macOS, and Windows. [Official product site](https://www.tourpro.app/), [App Store](https://apps.apple.com/us/app/tourpro-mobile/id6759233330), [Google Play](https://play.google.com/store/apps/details?id=app.tourpro.mobile).
-- [Home](https://harmonyand.design/): studio overview and selected work for TourPro, Wireshark, and Food of Love Records, plus Memoire, a live-quartet album by Tali Rubinstein.
-- [About](https://harmonyand.design/about): Harmony & Design’s studio, services, selected digital work, and a live-quartet album by Tali Rubinstein. TourPro is featured separately.
+- [Home](https://harmonyand.design/): studio overview and selected work for TourPro, Wireshark, and Food of Love Records, plus Memoire, a quartet album by Tali Rubinstein.
+- [About](https://harmonyand.design/about): Harmony & Design’s studio, services, selected digital work, and a quartet album by Tali Rubinstein. TourPro is featured separately.
 
 ## Organization
 
