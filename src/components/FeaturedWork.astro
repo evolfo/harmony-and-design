@@ -75,11 +75,11 @@ const projects: Project[] = [
   },
   {
     theme: "purple",
-    category: "Music Composition",
+    category: "Featured Album",
     title: "Memoire",
     description:
-      "An intimate album blending unique melodies, classical harmonies, and textured improvisational jazz. Live quartet recording capturing raw emotion, vulnerability, and transcendence through virtuosic recorder performance.",
-    tags: ["Jazz", "Classical", "World Music", "Recorder"],
+      "A quartet album by Tali Rubinstein, pairing recorder-led original melodies with classical harmony and improvisational jazz.",
+    tags: ["Album", "Jazz", "Recorder", "Quartet"],
     ctaText: "Listen to the album",
     href: "https://orcd.co/memoire",
     image: "/images/portfolio/memoire-1100.webp",
@@ -127,7 +127,7 @@ const projects: Project[] = [
         Selected work
       </h2>
       <p class="text-lg text-zinc-400 max-w-2xl mx-auto">
-        A showcase of digital experiences and sonic creations
+        A showcase of web projects, software, and selected music releases.
       </p>
     </div>
 
@@ -154,34 +154,13 @@ const projects: Project[] = [
                       project.imageFirst ? "md:order-2" : "md:order-1",
                     ]}
                   >
-                    <div
-                      class:list={[
-                        "inline-flex items-center gap-2 px-3 py-1 rounded-full",
-                        theme.badgeWrap,
-                      ]}
-                    >
-                      <div class:list={["w-1.5 h-1.5 rounded-full", theme.badgeDot]} />
-                      <span
-                        class:list={[
-                          "text-xs uppercase tracking-widest",
-                          theme.badgeText,
-                        ]}
-                      >
-                        {project.category}
-                      </span>
-                    </div>
+
 
                     <h3 class="text-3xl md:text-4xl font-light">{project.title}</h3>
 
                     <p class="text-zinc-400 leading-relaxed">{project.description}</p>
 
-                    <div class="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-zinc-500">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+
 
                     <div class="flex items-center gap-4 pt-4">
                       {project.title === "TourPro" && (
