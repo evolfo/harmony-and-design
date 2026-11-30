@@ -8,21 +8,18 @@ import { siteConfig } from '../../config/site'
 
 <SiteLayout
 	title="Music Composition for Film & Media | Harmony & Design"
-	description="Angelo Spampinato composes original music for film, media, games, podcasts, brands, and digital products through Harmony & Design."
+	description="Original music composition and sound design for film, media, games, podcasts, brands, and digital products."
 	path={siteConfig.pages.musicComposition}
-	image="/images/portfolio/harmony-and-design-og.png"
-	imageAlt="Harmony & Design — web development, web applications, and original music composition"
+	image="https://resources.tidal.com/images/9671eed6/0302/4293/b047/910938327c42/1280x1280.jpg"
+	imageAlt="Memoire album cover"
 	structuredData={{
 		'@type': 'Service',
 		'@id': `${siteConfig.url}${siteConfig.pages.musicComposition}#service`,
-		name: 'Music composition',
-		serviceType: 'Original music composition',
-		description: 'Original music composition by Angelo Spampinato for film, media, games, podcasts, brands, and digital products.',
+		name: 'Music composition and sound design',
+		serviceType: 'Original music composition and sound design',
+		description: 'Original music composition and sound design for film, media, games, podcasts, brands, and digital products.',
 		url: `${siteConfig.url}${siteConfig.pages.musicComposition}`,
-		provider: [
-			{ '@id': `${siteConfig.url}/#organization` },
-			{ '@id': `${siteConfig.url}${siteConfig.pages.about}#angelo-spampinato` },
-		],
+		provider: { '@id': `${siteConfig.url}/#organization` },
 	}}
 >
 	<Header />
@@ -38,7 +35,7 @@ import { siteConfig } from '../../config/site'
 						Harmony & Design composes original scores, themes, and soundscapes to support the mood and identity of a project.
 					</p>
 					<p class="max-w-3xl text-sm text-zinc-400 leading-relaxed">
-						<a href="/about#angelo-spampinato" class="text-purple-300 hover:text-white transition-colors">Angelo Spampinato</a> composes original music for Harmony & Design. He is a Berklee College of Music alumnus and drummer. <a href="https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white transition-colors">Berklee’s Iris Lune feature</a> lists him as a member of the band.
+						Angelo Spampinato is a Berklee College of Music alumnus and drummer. <a href="https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white transition-colors">Berklee’s Iris Lune feature</a> lists him as a member of the band.
 					</p>
 				</div>
 			</header>
@@ -58,18 +55,31 @@ import { siteConfig } from '../../config/site'
 				</div>
 			</section>
 
-			<section class="grid md:grid-cols-[0.8fr_1.2fr] gap-12 border-t border-white/10 pt-10">
-				<div class="space-y-4">
-					<p class="text-sm uppercase tracking-[0.2em] text-purple-300">Composition process</p>
-					<h2 class="text-2xl md:text-3xl font-light">A clear creative process</h2>
-					<p class="text-zinc-400 leading-relaxed">Each project starts with the brief, intended audience, and emotional direction. The musical direction is agreed before composition begins.</p>
+			<section class="grid md:grid-cols-[1fr_0.9fr] gap-12 border-t border-white/10 pt-10">
+				<div class="space-y-5">
+					<figure class="max-w-sm overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
+						<img src="https://resources.tidal.com/images/9671eed6/0302/4293/b047/910938327c42/1280x1280.jpg" alt="Memoire album cover" width="1280" height="1280" loading="lazy" decoding="async" class="aspect-square w-full object-cover" />
+						<figcaption class="px-4 py-3 text-sm text-zinc-400">Cover artwork for Memoire.</figcaption>
+					</figure>
+					<p class="text-sm uppercase tracking-[0.2em] text-zinc-500">Selected music</p>
+					<h2 class="text-2xl md:text-3xl font-light">Memoire</h2>
+					<p class="text-zinc-400 leading-relaxed">
+						An intimate album blending original melodies, classical harmonies, and improvisational jazz. Recorded with a live quartet, it features the recorder in a setting that moves between jazz and world music.
+					</p>
+					<a href="https://orcd.co/memoire" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white transition-colors">
+						Listen to Memoire
+						<span aria-hidden="true">↗</span>
+					</a>
 				</div>
-				<ol class="grid sm:grid-cols-2 gap-6">
-					<li class="space-y-2"><strong class="font-medium text-white">Listen.</strong><p class="text-sm text-zinc-400 leading-relaxed">Understand the brief, audience, and emotional direction.</p></li>
-					<li class="space-y-2"><strong class="font-medium text-white">Shape.</strong><p class="text-sm text-zinc-400 leading-relaxed">Agree on a musical direction that fits the project.</p></li>
-					<li class="space-y-2"><strong class="font-medium text-white">Compose.</strong><p class="text-sm text-zinc-400 leading-relaxed">Develop, review, and refine the music with the project in view.</p></li>
-					<li class="space-y-2"><strong class="font-medium text-white">Deliver.</strong><p class="text-sm text-zinc-400 leading-relaxed">Prepare the finished composition for its intended use.</p></li>
-				</ol>
+				<div class="rounded-3xl border border-white/10 bg-gradient-to-br from-purple-500/10 to-zinc-900/50 p-8 md:p-10 space-y-5">
+					<h2 class="text-xl font-light">A clear creative process</h2>
+					<ol class="space-y-4 text-sm text-zinc-400">
+						<li><strong class="font-medium text-white">Listen.</strong> Understand the brief, audience, and emotional direction.</li>
+						<li><strong class="font-medium text-white">Shape.</strong> Agree on a musical direction that fits the project.</li>
+						<li><strong class="font-medium text-white">Compose.</strong> Develop, review, and refine the music with the project in view.</li>
+						<li><strong class="font-medium text-white">Deliver.</strong> Prepare the finished composition for its intended use.</li>
+					</ol>
+				</div>
 			</section>
 
 			<section class="border-t border-white/10 pt-10 space-y-6">
@@ -80,8 +90,8 @@ import { siteConfig } from '../../config/site'
 						<p class="text-sm text-zinc-400 leading-relaxed">Current specialties include film and media, brand audio, game soundtracks, podcast themes, custom scores, and sound design.</p>
 					</div>
 					<div class="space-y-2">
-						<h3 class="text-lg font-light">How does a music composition project work?</h3>
-						<p class="text-sm text-zinc-400 leading-relaxed">We start with the brief, intended audience, and emotional direction. Then we agree on a musical direction, develop and refine the composition, and prepare it for its intended use.</p>
+						<h3 class="text-lg font-light">Where can I hear an example?</h3>
+						<p class="text-sm text-zinc-400 leading-relaxed">Listen to Memoire, a live quartet album blending original melodies, classical harmony, and improvisational jazz.</p>
 					</div>
 				</div>
 			</section>
