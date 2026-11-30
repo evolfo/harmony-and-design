@@ -3,8 +3,48 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 import Header from '../components/Header.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
 import Footer from '../components/Footer.astro'
-import FeaturedWork from '../components/FeaturedWork.astro'
 import { siteConfig } from '../config/site'
+
+const selectedWork = [
+  {
+    category: 'Web development',
+    title: 'Wireshark.org',
+    description: 'A responsive website for Wireshark, bringing its protocol analyzer, downloads, and community resources together for a global open-source audience.',
+    tags: ['Web design', 'Open source', 'Community'],
+    href: 'https://www.wireshark.org/',
+    ctaText: 'Visit website',
+    image: '/images/portfolio/wireshark-1100.webp',
+    imageSrcSet: '/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w, /images/portfolio/wireshark-1100.webp 1100w',
+    imageAlt: 'Wireshark website homepage',
+    imageAspect: 'video',
+    imageFirst: false,
+  },
+  {
+    category: 'Music composition',
+    title: 'Memoire',
+    description: 'A live quartet album of original melodies, classical harmony, and improvisational jazz, recorded around the expressive sound of the recorder.',
+    tags: ['Original music', 'Jazz', 'Live quartet'],
+    href: 'https://orcd.co/memoire',
+    ctaText: 'Listen to the album',
+    image: '/images/portfolio/memoire-1100.webp',
+    imageSrcSet: '/images/portfolio/memoire-320.webp 320w, /images/portfolio/memoire-640.webp 640w, /images/portfolio/memoire-1100.webp 1100w',
+    imageAlt: 'Memoire album cover',
+    imageAspect: 'square',
+    imageFirst: true,
+  },
+  {
+    category: 'Record label',
+    title: 'Food of Love Records',
+    description: 'A record label site designed to make releases and artists easy to browse while keeping music and artwork at the center.',
+    tags: ['Web design', 'Music', 'Branding'],
+    href: 'https://foodofloverecords.com/',
+    ctaText: 'Visit website',
+    image: '/images/portfolio/food-of-love-records.jpg',
+    imageAlt: 'Food of Love Records website homepage',
+    imageAspect: 'video',
+    imageFirst: false,
+  },
+];
 
 const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toString()
 ---
@@ -105,7 +145,50 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
         </div>
       </section>
 
-      <FeaturedWork />
+      <section id="work" class="mt-24 space-y-8 border-t border-white/10 pt-10 sm:mt-32">
+        <div class="max-w-2xl space-y-3">
+          <h2 class="text-3xl font-light tracking-tight text-white sm:text-4xl">Selected work</h2>
+          <p class="text-sm leading-6 text-zinc-400">A few projects across digital design and original music, each built around a clear purpose.</p>
+        </div>
+
+        <div class="space-y-5">
+          {selectedWork.map((project) => (
+            <article class="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] transition-colors hover:border-white/15">
+              <div class="grid items-center md:grid-cols-2">
+                <div class:list={["order-2 space-y-5 p-6 sm:p-8 lg:p-10", project.imageFirst ? "md:order-2" : "md:order-1"]}>
+                  <p class="text-sm text-zinc-500">{project.category}</p>
+                  <h3 class="text-2xl font-light tracking-tight text-white sm:text-3xl">{project.title}</h3>
+                  <p class="max-w-xl text-sm leading-6 text-zinc-400">{project.description}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span class="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-zinc-500">{tag}</span>
+                    ))}
+                  </div>
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 text-sm text-zinc-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">
+                    {project.ctaText}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div class:list={["order-1 p-4 sm:p-6", project.imageFirst ? "md:order-1" : "md:order-2"]}>
+                  <div class="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
+                    <img
+                      src={project.image}
+                      srcset={project.imageSrcSet}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      alt={project.imageAlt}
+                      width={project.imageAspect === 'square' ? 1280 : 1200}
+                      height={project.imageAspect === 'square' ? 1280 : 675}
+                      loading="lazy"
+                      decoding="async"
+                      class:list={["w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]", project.imageAspect === 'square' ? "aspect-square" : "aspect-video"]}
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section class="mt-24 flex flex-col gap-6 rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-6 sm:mt-32 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
