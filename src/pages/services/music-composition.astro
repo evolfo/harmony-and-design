@@ -8,18 +8,21 @@ import { siteConfig } from '../../config/site'
 
 <SiteLayout
 	title="Music Composition for Film & Media | Harmony & Design"
-	description="Original music composition and sound design for film, media, games, podcasts, brands, and digital products."
+	description="Angelo Spampinato composes original music for film, media, games, podcasts, brands, and digital products through Harmony & Design."
 	path={siteConfig.pages.musicComposition}
-	image="/favicon.png"
-	imageAlt="Harmony & Design logo"
+	image="/images/portfolio/harmony-and-design-og.png"
+	imageAlt="Harmony & Design — web development, web applications, and original music composition"
 	structuredData={{
 		'@type': 'Service',
 		'@id': `${siteConfig.url}${siteConfig.pages.musicComposition}#service`,
-		name: 'Music composition and sound design',
-		serviceType: 'Original music composition and sound design',
-		description: 'Original music composition and sound design for film, media, games, podcasts, brands, and digital products.',
+		name: 'Music composition',
+		serviceType: 'Original music composition',
+		description: 'Original music composition by Angelo Spampinato for film, media, games, podcasts, brands, and digital products.',
 		url: `${siteConfig.url}${siteConfig.pages.musicComposition}`,
-		provider: { '@id': `${siteConfig.url}/#organization` },
+		provider: [
+			{ '@id': `${siteConfig.url}/#organization` },
+			{ '@id': `${siteConfig.url}${siteConfig.pages.about}#angelo-spampinato` },
+		],
 	}}
 >
 	<Header />
@@ -35,7 +38,7 @@ import { siteConfig } from '../../config/site'
 						Harmony & Design composes original scores, themes, and soundscapes to support the mood and identity of a project.
 					</p>
 					<p class="max-w-3xl text-sm text-zinc-400 leading-relaxed">
-						Angelo Spampinato is a Berklee College of Music alumnus and drummer. <a href="https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white transition-colors">Berklee’s Iris Lune feature</a> lists him as a member of the band.
+						<a href="/about#angelo-spampinato" class="text-purple-300 hover:text-white transition-colors">Angelo Spampinato</a> composes original music for Harmony & Design. He is a Berklee College of Music alumnus and drummer. <a href="https://www.berklee.edu/president/news/podcast-iris-lune-challenges-pop-music-status-quo" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:text-white transition-colors">Berklee’s Iris Lune feature</a> lists him as a member of the band.
 					</p>
 				</div>
 			</header>
