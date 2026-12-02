@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# generated review screenshots
+output/playwright/
+.github/review-screenshots/
+docs/pr-previews/
+docs/pr-screenshots/
