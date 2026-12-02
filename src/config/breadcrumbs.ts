@@ -13,7 +13,7 @@ const breadcrumbsByPath: Record<string, BreadcrumbItem[]> = {
   [siteConfig.pages.webDevelopment]: [
     { name: 'Home', path: '/' },
     { name: 'Services', path: siteConfig.nav.services },
-    { name: 'Web development', path: siteConfig.pages.webDevelopment },
+    { name: 'Web design and development', path: siteConfig.pages.webDevelopment },
   ],
   [siteConfig.pages.musicComposition]: [
     { name: 'Home', path: '/' },
