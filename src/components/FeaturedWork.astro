@@ -52,6 +52,7 @@ interface Project {
   href: string;
   image: string;
   imageSrcSet?: string;
+  imageWebpSrcSet?: string;
   imageAlt: string;
   imageAspect: "video" | "square";
   imageFirst: boolean;
@@ -75,11 +76,11 @@ const projects: Project[] = [
   },
   {
     theme: "purple",
-    category: "Music Composition",
+    category: "Featured Album",
     title: "Memoire",
     description:
-      "An intimate album blending unique melodies, classical harmonies, and textured improvisational jazz. Live quartet recording capturing raw emotion, vulnerability, and transcendence through virtuosic recorder performance.",
-    tags: ["Jazz", "Classical", "World Music", "Recorder"],
+      "A quartet album by Tali Rubinstein, pairing recorder-led original melodies with classical harmony and improvisational jazz.",
+    tags: ["Album", "Jazz", "Recorder", "Quartet"],
     ctaText: "Listen to the album",
     href: "https://orcd.co/memoire",
     image: "/images/portfolio/memoire-1100.webp",
@@ -98,6 +99,7 @@ const projects: Project[] = [
     ctaText: "Visit platform",
     href: "https://tourpro.app/",
     image: "/images/portfolio/tourpro.jpg",
+    imageWebpSrcSet: "/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w, /images/portfolio/tourpro-1100.webp 1100w",
     imageAlt: "TourPro tour schedule and logistics dashboard",
     imageAspect: "video",
     imageFirst: false,
@@ -112,6 +114,7 @@ const projects: Project[] = [
     ctaText: "Visit website",
     href: "https://foodofloverecords.com/",
     image: "/images/portfolio/food-of-love-records.jpg",
+    imageWebpSrcSet: "/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w, /images/portfolio/food-of-love-records-1100.webp 1100w",
     imageAlt: "Food of Love Records website screenshot",
     imageAspect: "video",
     imageFirst: true,
@@ -127,7 +130,7 @@ const projects: Project[] = [
         Selected work
       </h2>
       <p class="text-lg text-zinc-400 max-w-2xl mx-auto">
-        A showcase of digital experiences and sonic creations
+        A showcase of web projects, software, and selected music releases.
       </p>
     </div>
 
@@ -154,34 +157,13 @@ const projects: Project[] = [
                       project.imageFirst ? "md:order-2" : "md:order-1",
                     ]}
                   >
-                    <div
-                      class:list={[
-                        "inline-flex items-center gap-2 px-3 py-1 rounded-full",
-                        theme.badgeWrap,
-                      ]}
-                    >
-                      <div class:list={["w-1.5 h-1.5 rounded-full", theme.badgeDot]} />
-                      <span
-                        class:list={[
-                          "text-xs uppercase tracking-widest",
-                          theme.badgeText,
-                        ]}
-                      >
-                        {project.category}
-                      </span>
-                    </div>
+
 
                     <h3 class="text-3xl md:text-4xl font-light">{project.title}</h3>
 
                     <p class="text-zinc-400 leading-relaxed">{project.description}</p>
 
-                    <div class="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-zinc-500">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+
 
                     <div class="flex items-center gap-4 pt-4">
                       {project.title === "TourPro" && (
@@ -238,17 +220,26 @@ const projects: Project[] = [
                           theme.imageFallback,
                         ]}
                       >
-                        <img
-                          src={project.image}
-                          srcset={project.imageSrcSet}
-                          sizes={project.imageSrcSet ? "(min-width: 1328px) 552px, (min-width: 1024px) calc(50vw - 112px), (min-width: 768px) calc(50vw - 96px), calc(100vw - 7rem)" : undefined}
-                          alt={project.imageAlt}
-                          width={project.imageAspect === "video" ? 1200 : 800}
-                          height={project.imageAspect === "video" ? 675 : 800}
-                          loading="lazy"
-                          decoding="async"
-                          class="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                        />
+                        <picture class="block w-full h-full">
+                          {project.imageWebpSrcSet && (
+                            <source
+                              type="image/webp"
+                              srcset={project.imageWebpSrcSet}
+                              sizes="(min-width: 1328px) 552px, (min-width: 1024px) calc(50vw - 112px), (min-width: 768px) calc(50vw - 96px), calc(100vw - 7rem)"
+                            />
+                          )}
+                          <img
+                            src={project.image}
+                            srcset={project.imageSrcSet}
+                            sizes={project.imageSrcSet || project.imageWebpSrcSet ? "(min-width: 1328px) 552px, (min-width: 1024px) calc(50vw - 112px), (min-width: 768px) calc(50vw - 96px), calc(100vw - 7rem)" : undefined}
+                            alt={project.imageAlt}
+                            width={project.imageAspect === "video" ? 1200 : 800}
+                            height={project.imageAspect === "video" ? 675 : 800}
+                            loading="lazy"
+                            decoding="async"
+                            class="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                          />
+                        </picture>
                       </div>
                     </a>
                   </div>

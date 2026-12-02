@@ -60,7 +60,10 @@ import { siteConfig } from '../../config/site'
 			</header>
 
 			<figure class="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900">
-				<img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1200" height="675" loading="eager" decoding="async" class="w-full aspect-video object-cover object-top" />
+				<picture class="block">
+                <source type="image/webp" srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w, /images/portfolio/tourpro-1100.webp 1100w" sizes="(min-width: 1072px) 1024px, calc(100vw - 3rem)" />
+                <img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1200" height="675" loading="eager" decoding="async" class="w-full aspect-video object-cover object-top" />
+              </picture>
 				<figcaption class="px-5 py-3 text-sm text-zinc-500">TourPro, a tour management product made by Harmony and Design Inc.</figcaption>
 			</figure>
 
@@ -116,7 +119,7 @@ import { siteConfig } from '../../config/site'
 			<section class="grid md:grid-cols-2 gap-12 border-t border-white/10 pt-10">
 				<div class="space-y-4">
 					<h2 class="text-2xl md:text-3xl font-light">Who makes TourPro?</h2>
-					<p class="text-zinc-400 leading-relaxed">TourPro is made by Harmony and Design Inc. Its About page identifies Angelo Spampinato as the founder and dates the product to 2025.</p>
+					<p class="text-zinc-400 leading-relaxed">TourPro is made by Harmony and Design Inc. Its product story dates the launch to 2025.</p>
 					<a href="https://www.tourpro.app/about" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-emerald-300 hover:text-white transition-colors">Read TourPro's About page <span aria-hidden="true">↗</span></a>
 				</div>
 				<div class="rounded-3xl border border-white/10 bg-white/[0.03] p-8 space-y-4">
