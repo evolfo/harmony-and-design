@@ -19,7 +19,6 @@ export const siteConfig = {
     about: '/about',
     privacy: '/privacy',
     webDevelopment: '/services/web-development',
-    musicComposition: '/services/music-composition',
     tourpro: '/work/tourpro',
   }
 } as const;
