@@ -1,6 +1,6 @@
 # Harmony & Design
 
-> Harmony & Design is a studio for web development, web applications, and original music composition.
+> Harmony & Design designs and develops websites and web applications for remote product teams.
 
 ## Services
 
