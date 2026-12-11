@@ -54,17 +54,17 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 
 <SiteLayout
   title="About | Harmony & Design"
-  description="Harmony & Design is a studio for websites, web applications, and original music."
+  description="Harmony & Design develops websites and web applications for remote product teams, with selected work including TourPro, Wireshark.org, Food of Love Records, and Memoire."
   path={siteConfig.pages.about}
-  image="/images/portfolio/harmony-and-design-og.png"
-  imageAlt="Harmony & Design — websites, software, and original music"
+  image="/images/portfolio/tourpro-1100.webp"
+  imageAlt="TourPro tour-management platform designed and developed by Harmony & Design"
   structuredData={{
     '@type': 'Organization',
     '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: `${siteConfig.url}/`,
-    description: 'A studio for websites, web applications, and original music.',
+    description: 'A web design and development studio building websites and web applications for remote product teams.',
   }}
 >
   <Header />
@@ -82,10 +82,10 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
             About Harmony &amp; Design
           </p>
           <h1 class="max-w-2xl text-4xl font-light leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            A studio for digital work and original music.
+            A web studio for remote product teams.
           </h1>
           <p class="max-w-xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-            Harmony &amp; Design creates websites and web applications, alongside original music for film, media, brands, and digital products. Each project pairs considered design with dependable craft.
+            Harmony &amp; Design designs and develops responsive websites and web applications for remote product teams. Each project pairs considered design with careful implementation.
           </p>
           <div class="flex flex-col gap-3 pt-1 sm:flex-row">
             <a href="#work" class="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">
@@ -131,26 +131,28 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
         <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-zinc-500">What the studio makes</p>
-            <h2 class="mt-3 text-3xl font-light tracking-tight text-white sm:text-4xl">Two disciplines. One thoughtful process.</h2>
+            <h2 class="mt-3 text-3xl font-light tracking-tight text-white sm:text-4xl">Websites and web applications.</h2>
           </div>
-          <p class="max-w-md text-sm leading-6 text-zinc-400">From a clear first idea to a polished release, the work stays focused on what people need.</p>
+          <p class="max-w-md text-sm leading-6 text-zinc-400">Remote collaboration, clear goals, and careful delivery from first brief through launch.</p>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2">
           <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-            <p class="text-xs uppercase tracking-[0.18em] text-blue-300">01 / Digital</p>
-            <h3 class="mt-5 text-2xl font-light text-white">Websites &amp; software</h3>
-            <p class="mt-3 max-w-lg text-sm leading-6 text-zinc-400">Responsive websites and web applications designed to explain, support, and grow a product or business.</p>
+            <p class="text-xs uppercase tracking-[0.18em] text-blue-300">01 / Websites</p>
+            <h3 class="mt-5 text-2xl font-light text-white">Website design &amp; development</h3>
+            <p class="mt-3 max-w-lg text-sm leading-6 text-zinc-400">Responsive websites that explain a product or service, build trust, and help visitors take a clear next step.</p>
             <a href={siteConfig.pages.webDevelopment} class="mt-6 inline-flex items-center gap-2 text-sm text-blue-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-              Explore web design and development <span aria-hidden="true">→</span>
+              Explore website design and development <span aria-hidden="true">→</span>
             </a>
           </article>
 
           <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-            <p class="text-xs uppercase tracking-[0.18em] text-purple-300">02 / Original music</p>
-            <h3 class="mt-5 text-2xl font-light text-white">Sound for stories and products</h3>
-            <p class="mt-3 max-w-lg text-sm leading-6 text-zinc-400">Original composition and sound design for film, media, games, podcasts, brands, and digital experiences.</p>
-            <p class="mt-6 text-sm text-zinc-500">Composition · Sound design · Production</p>
+            <p class="text-xs uppercase tracking-[0.18em] text-purple-300">02 / Web applications</p>
+            <h3 class="mt-5 text-2xl font-light text-white">Products built around real workflows</h3>
+            <p class="mt-3 max-w-lg text-sm leading-6 text-zinc-400">Interactive software that helps teams organize information and coordinate work. TourPro is one example, bringing schedules, travel, day sheets, and crew updates together.</p>
+            <a href={siteConfig.pages.tourpro} class="mt-6 inline-flex items-center gap-2 text-sm text-purple-300 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">
+              Read the TourPro case study <span aria-hidden="true">→</span>
+            </a>
           </article>
         </div>
       </section>
