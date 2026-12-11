@@ -6,7 +6,7 @@ export const siteConfig = {
   name: 'Harmony & Design',
   legalName: 'Harmony and Design Inc',
   url: 'https://harmonyand.design',
-  email: 'angelo@harmonyand.design',
+  email: 'info@tourpro.app',
 
   nav: {
     services: '/#services',
