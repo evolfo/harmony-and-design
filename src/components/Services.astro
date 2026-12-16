@@ -3,7 +3,7 @@
 import { siteConfig } from '../config/site'
 ---
 
-<section id="services" class="relative py-32 px-6">
+<section tabindex="-1" id="services" class="relative py-16 sm:py-24 lg:py-32 px-5 sm:px-6">
   <div class="max-w-7xl mx-auto">
     <!-- Section header -->
     <div class="text-center mb-20 space-y-4">
@@ -18,7 +18,7 @@ import { siteConfig } from '../config/site'
     <!-- Services grid -->
     <div class="grid md:grid-cols-2 gap-px bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-2xl overflow-hidden">
       <!-- Web Development -->
-      <div class="service-card group relative bg-zinc-950 p-12 lg:p-16 overflow-hidden">
+      <div class="service-card group relative bg-zinc-950 p-5 sm:p-8 lg:p-12 xl:p-16 overflow-hidden">
         <!-- Animated background gradient -->
         <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/5 to-blue-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
@@ -38,7 +38,7 @@ import { siteConfig } from '../config/site'
           </div>
 
           <!-- Title -->
-          <h3 class="text-3xl md:text-4xl font-light group-hover:text-blue-50 transition-colors duration-500">
+          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-light group-hover:text-blue-50 transition-colors duration-500">
             Website design &amp; development
           </h3>
 
@@ -50,29 +50,29 @@ import { siteConfig } from '../config/site'
           <!-- Tech stack -->
           <div class="space-y-4">
             <h4 class="text-xs uppercase tracking-widest text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">Technologies</h4>
-            <ul class="grid grid-cols-2 gap-3 text-sm">
+            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-sm">
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 React & Next.js
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 Astro & Tailwind
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 TypeScript
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 Accessibility
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 Performance
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                 SEO & Analytics
               </li>
             </ul>
@@ -86,7 +86,7 @@ import { siteConfig } from '../config/site'
       </div>
 
       <!-- Web applications -->
-      <div class="service-card group relative bg-zinc-950 p-12 lg:p-16 overflow-hidden">
+      <div class="service-card group relative bg-zinc-950 p-5 sm:p-8 lg:p-12 xl:p-16 overflow-hidden">
         <!-- Animated background gradient -->
         <div class="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
 
@@ -107,7 +107,7 @@ import { siteConfig } from '../config/site'
           </div>
 
           <!-- Title -->
-          <h3 class="text-3xl md:text-4xl font-light group-hover:text-purple-50 transition-colors duration-500">
+          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-light group-hover:text-purple-50 transition-colors duration-500">
             Web applications
           </h3>
 
@@ -119,21 +119,21 @@ import { siteConfig } from '../config/site'
           <!-- Services list -->
           <div class="space-y-4">
             <h4 class="text-xs uppercase tracking-widest text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">TourPro includes</h4>
-            <ul class="grid grid-cols-2 gap-3 text-sm">
+            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-sm">
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
                 Schedules & day sheets
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
                 Travel details
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
                 Crew & guest lists
               </li>
               <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
                 Documents & updates
               </li>
             </ul>

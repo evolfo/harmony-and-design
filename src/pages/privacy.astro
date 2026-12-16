@@ -13,7 +13,7 @@ import { siteConfig } from '../config/site'
 	>
 		<Header />
 
-		<main class="pt-32 pb-20 px-6">
+		<main id="main" tabindex="-1" class="pt-12 pb-20 px-6">
 			<div class="max-w-4xl mx-auto">
 				<Breadcrumbs />
 				<!-- Page header -->
@@ -22,7 +22,7 @@ import { siteConfig } from '../config/site'
 						Privacy Policy
 					</h1>
 
-					<p class="text-lg text-zinc-500">
+					<p class="text-lg text-zinc-400">
 						Last updated: January 2025
 					</p>
 				</div>
@@ -110,7 +110,7 @@ import { siteConfig } from '../config/site'
 								<li>Withdraw consent at any time</li>
 							</ul>
 							<p class="text-zinc-400 leading-relaxed mt-4">
-								To exercise any of these rights, please contact the studio at <a href={`mailto:${siteConfig.email}`} class="text-blue-400 hover:text-blue-300 transition-colors">Email the studio</a>.
+								To exercise any of these rights, please contact the studio at <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">Email the studio</a>.
 							</p>
 						</section>
 
@@ -155,7 +155,7 @@ import { siteConfig } from '../config/site'
 							<div class="mt-4 p-6 rounded-2xl bg-white/5 border border-white/10">
 								<p class="text-white font-medium mb-2">Harmony & Design</p>
 								<p class="text-zinc-400">
-									Contact: <a href={`mailto:${siteConfig.email}`} class="text-blue-400 hover:text-blue-300 transition-colors">Email the studio</a>
+									Contact: <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-4 text-blue-400 hover:text-blue-300 transition-colors">Email the studio</a>
 								</p>
 							</div>
 						</section>
@@ -164,7 +164,7 @@ import { siteConfig } from '../config/site'
 
 				<!-- Back to top -->
 				<div class="mt-16 pt-8 border-t border-white/10 text-center">
-					<a href="#" class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-white transition-colors group">
+					<a href="#top" class="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors group">
 						Back to top
 						<svg class="w-4 h-4 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>

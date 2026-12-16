@@ -24,13 +24,13 @@ import { siteConfig } from '../../config/site'
 >
 	<Header />
 
-	<main class="pt-32 pb-24 px-6">
+	<main id="main" tabindex="-1" class="pt-12 pb-24 px-6">
 		<article class="max-w-5xl mx-auto space-y-16">
 			<Breadcrumbs />
 			<header class="max-w-4xl space-y-6">
 				<div class="space-y-5">
 					<p class="text-sm uppercase tracking-[0.2em] text-blue-300">Web design &amp; development</p>
-					<h1 class="text-4xl md:text-6xl font-light tracking-tight">Web design and development for websites and web applications</h1>
+					<h1 class="text-[clamp(2rem,9vw,2.25rem)] md:text-6xl font-light tracking-tight">Web design and development for websites and web applications</h1>
 					<p class="max-w-3xl text-lg md:text-xl text-zinc-400 leading-relaxed">
 						Harmony & Design works with remote product teams to design and develop responsive websites and web applications, from focused marketing sites to interactive products with multiple views and workflows.
 					</p>
@@ -75,11 +75,11 @@ import { siteConfig } from '../../config/site'
 						<h2 class="text-2xl md:text-3xl font-light">Selected web work</h2>
 						<p class="text-zinc-400 leading-relaxed">Examples include a tour-management product, a network analyzer website, and a record-label site.</p>
 					</div>
-					<div class="grid sm:grid-cols-2 gap-5">
+					<div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-5">
 						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a href={siteConfig.pages.tourpro} aria-label="Read the TourPro case study">
+							<a class="block focus-visible:-outline-offset-4" href={siteConfig.pages.tourpro} aria-label="Read the TourPro case study">
 								<picture class="block">
-                <source type="image/webp" srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 768px) calc(25vw - 34px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" />
+                <source type="image/webp" srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" />
                 <img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
               </picture>
 							</a>
@@ -93,8 +93,8 @@ import { siteConfig } from '../../config/site'
 							</div>
 						</article>
 						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Wireshark.org">
-								<img src="/images/portfolio/wireshark-640.webp" srcset="/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 768px) calc(25vw - 34px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" alt="Wireshark website screenshot" width="1200" height="675" loading="lazy" decoding="async" class="w-full aspect-video object-cover object-top" />
+							<a class="block focus-visible:-outline-offset-4" href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Wireshark.org">
+								<img src="/images/portfolio/wireshark-640.webp" srcset="/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" alt="Wireshark website screenshot" width="1200" height="675" loading="lazy" decoding="async" class="w-full aspect-video object-cover object-top" />
 							</a>
 							<div class="space-y-3 p-5">
 								<h3 class="text-lg font-medium text-white">Wireshark.org</h3>
@@ -103,9 +103,9 @@ import { siteConfig } from '../../config/site'
 							</div>
 						</article>
 						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Food of Love Records">
+							<a class="block focus-visible:-outline-offset-4" href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Food of Love Records">
 								<picture class="block">
-                <source type="image/webp" srcset="/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 768px) calc(25vw - 34px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" />
+                <source type="image/webp" srcset="/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" />
                 <img src="/images/portfolio/food-of-love-records.jpg" alt="Screenshot of the Food of Love Records website" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
               </picture>
 							</a>
