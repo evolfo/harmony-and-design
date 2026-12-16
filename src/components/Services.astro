@@ -1,163 +1,115 @@
 ---
-// Services section with sophisticated hover interactions
+// The studio's two disciplines, named after the two halves of the brand.
 import { siteConfig } from '../config/site'
+
+const disciplines = [
+  {
+    name: 'Design',
+    title: 'Websites & software',
+    description: 'From a launch page to a product people work in every day, designed and built as one job.',
+    offerings: [
+      { title: 'Websites', detail: 'Product and marketing sites that explain things clearly and load fast.' },
+      { title: 'Web applications', detail: 'Software for real workflows, like the schedules and day sheets in TourPro.' },
+      { title: 'Built in', detail: 'Accessibility, performance, and search fundamentals.' },
+    ],
+    links: [
+      { label: 'Web design and development', href: siteConfig.pages.webDevelopment },
+      { label: 'TourPro case study', href: siteConfig.pages.tourpro },
+    ],
+    accent: { text: 'text-blue-300', glow: 'from-blue-500/10', link: 'hover:text-blue-300' },
+  },
+  {
+    name: 'Harmony',
+    title: 'Original music & sound',
+    description: 'Scores, themes, and soundscapes written for the project, to set its mood and identity.',
+    offerings: [
+      { title: 'Film & media', detail: 'Scores and themes shaped around a story, scene, or sequence.' },
+      { title: 'Games & podcasts', detail: 'Soundtracks, show themes, and audio with a distinct atmosphere.' },
+      { title: 'Brands & products', detail: 'Brand audio and sound design people recognize.' },
+    ],
+    links: [
+      { label: 'Discuss a music project', href: `mailto:${siteConfig.email}?subject=Music%20project` },
+      { label: 'Hear selected releases', href: siteConfig.nav.work },
+    ],
+    accent: { text: 'text-purple-300', glow: 'from-purple-500/10', link: 'hover:text-purple-300' },
+  },
+]
+
+// Bar heights (%) for the decorative waveform.
+const waveform = [18, 32, 54, 40, 72, 96, 64, 44, 58, 82, 100, 70, 48, 30, 52, 76, 60, 36, 46, 66, 42, 26, 34, 16]
 ---
 
 <section tabindex="-1" id="services" class="relative py-16 sm:py-24 lg:py-32 px-5 sm:px-6">
   <div class="max-w-7xl mx-auto">
-    <!-- Section header -->
-    <div class="text-center mb-20 space-y-4">
+    <div class="text-center mb-14 sm:mb-20 space-y-4">
       <h2 class="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight">
-        Websites and web applications
+        What the studio makes
       </h2>
       <p class="text-lg text-zinc-400 max-w-2xl mx-auto">
-        Web design and development for remote product teams, from responsive websites to software with real workflows.
+        How it looks, how it works, and how it sounds.
       </p>
     </div>
 
-    <!-- Services grid -->
-    <div class="grid md:grid-cols-2 gap-px bg-gradient-to-r from-white/5 via-white/10 to-white/5 rounded-2xl overflow-hidden">
-      <!-- Web Development -->
-      <div class="service-card group relative bg-zinc-950 p-5 sm:p-8 lg:p-12 xl:p-16 overflow-hidden">
-        <!-- Animated background gradient -->
-        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-blue-500/5 to-blue-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {disciplines.map((discipline) => (
+        <article class="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
+          {/* Decorative motif: a page layout for Design, a waveform for Harmony */}
+          <div aria-hidden="true" class:list={["flex h-44 sm:h-52 items-end justify-center bg-gradient-to-b to-transparent px-5 sm:px-10", discipline.accent.glow]}>
+            {discipline.name === 'Design' ? (
+              <div class="h-[75%] w-full max-w-sm rounded-t-xl border border-b-0 border-blue-300/25 bg-zinc-950/80 p-4">
+                <div class="flex gap-1.5">
+                  <span class="size-2 rounded-full bg-blue-300/50"></span>
+                  <span class="size-2 rounded-full bg-blue-300/30"></span>
+                  <span class="size-2 rounded-full bg-blue-300/20"></span>
+                </div>
+                <div class="mt-4 h-2.5 w-1/2 rounded-full bg-blue-300/40"></div>
+                <div class="mt-2.5 h-1.5 w-3/4 rounded-full bg-white/10"></div>
+                <div class="mt-5 grid grid-cols-3 gap-2.5">
+                  <div class="h-12 rounded-md border border-blue-300/20 bg-blue-400/10"></div>
+                  <div class="h-12 rounded-md border border-white/10 bg-white/5"></div>
+                  <div class="h-12 rounded-md border border-white/10 bg-white/5"></div>
+                </div>
+              </div>
+            ) : (
+              <div class="flex h-full w-full max-w-sm items-center justify-between py-8">
+                {waveform.map((height) => (
+                  <span class="w-1 sm:w-1.5 rounded-full bg-gradient-to-b from-purple-300/80 to-purple-500/30" style={`height: ${height}%`}></span>
+                ))}
+              </div>
+            )}
+          </div>
 
-        <!-- Glow effect on hover -->
-        <div class="absolute -inset-[1px] bg-gradient-to-br from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 pointer-events-none"></div>
+          <div class="flex flex-1 flex-col border-t border-white/10 p-5 sm:p-8 lg:p-10">
+            <p class:list={["text-xs uppercase tracking-[0.22em]", discipline.accent.text]}>{discipline.name}</p>
+            <h3 class="mt-4 text-2xl sm:text-3xl lg:text-4xl font-light">{discipline.title}</h3>
+            <p class="mt-4 text-base md:text-lg leading-relaxed text-zinc-400">{discipline.description}</p>
 
-        <div class="relative z-10 space-y-8">
-          <!-- Icon with animated ring -->
-          <div class="relative w-14 h-14">
-            <div class="absolute inset-0 rounded-2xl bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors duration-500"></div>
-            <div class="absolute inset-0 rounded-2xl bg-blue-500/20 animate-ping-slow opacity-0 group-hover:opacity-100"></div>
-            <div class="relative w-full h-full rounded-2xl flex items-center justify-center">
-              <svg class="w-7 h-7 text-blue-400 transition-transform duration-500 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-              </svg>
+            <dl class="mt-8 flex-1 divide-y divide-white/10 border-y border-white/10">
+              {discipline.offerings.map((offering) => (
+                <div class="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                  <dt class="text-sm text-white">{offering.title}</dt>
+                  <dd class="text-sm leading-relaxed text-zinc-400">{offering.detail}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+              {discipline.links.map((link, index) => (
+                <a
+                  href={link.href}
+                  class:list={[
+                    "inline-flex min-h-8 items-center gap-2 text-sm transition-colors",
+                    index === 0 ? [discipline.accent.text, "hover:text-white"] : ["text-zinc-400", discipline.accent.link],
+                  ]}
+                >
+                  {link.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))}
             </div>
           </div>
-
-          <!-- Title -->
-          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-light group-hover:text-blue-50 transition-colors duration-500">
-            Website design &amp; development
-          </h3>
-
-          <!-- Description -->
-          <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
-            Responsive websites that explain a product clearly, build trust, and help the right visitors take a next step. Accessibility, performance, and search fundamentals are part of the build.
-          </p>
-
-          <!-- Tech stack -->
-          <div class="space-y-4">
-            <h4 class="text-xs uppercase tracking-widest text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">Technologies</h4>
-            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-sm">
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                React & Next.js
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                Astro & Tailwind
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                TypeScript
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                Accessibility
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                Performance
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                SEO & Analytics
-              </li>
-            </ul>
-          </div>
-
-          <a href={siteConfig.pages.webDevelopment} class="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-white transition-colors">
-            Explore web design and development services
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Web applications -->
-      <div class="service-card group relative bg-zinc-950 p-5 sm:p-8 lg:p-12 xl:p-16 overflow-hidden">
-        <!-- Animated background gradient -->
-        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-
-        <!-- Glow effect on hover -->
-        <div class="absolute -inset-[1px] bg-gradient-to-br from-purple-500/20 to-transparent opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-700 pointer-events-none"></div>
-
-        <div class="relative z-10 space-y-8">
-          <!-- Icon with animated ring -->
-          <div class="relative w-14 h-14">
-            <div class="absolute inset-0 rounded-2xl bg-purple-500/10 group-hover:bg-purple-500/20 transition-colors duration-500"></div>
-            <div class="absolute inset-0 rounded-2xl bg-purple-500/20 animate-ping-slow opacity-0 group-hover:opacity-100"></div>
-            <div class="relative w-full h-full rounded-2xl flex items-center justify-center">
-              <svg class="w-7 h-7 text-purple-400 transition-transform duration-500 group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="1.5" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h3m-3 3h8" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Title -->
-          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-light group-hover:text-purple-50 transition-colors duration-500">
-            Web applications
-          </h3>
-
-          <!-- Description -->
-          <p class="text-zinc-400 leading-relaxed text-base md:text-lg group-hover:text-zinc-300 transition-colors duration-500">
-            Interactive products that organize information and support real workflows. TourPro brings tour schedules, travel, guest lists, day sheets, and crew updates into one shared system.
-          </p>
-
-          <!-- Services list -->
-          <div class="space-y-4">
-            <h4 class="text-xs uppercase tracking-widest text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">TourPro includes</h4>
-            <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-sm">
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                Schedules & day sheets
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                Travel details
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                Crew & guest lists
-              </li>
-              <li class="flex items-center gap-3 text-zinc-400 group-hover:text-zinc-300 transition-colors duration-500">
-                <span class="shrink-0 w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                Documents & updates
-              </li>
-            </ul>
-          </div>
-
-          <a href={siteConfig.pages.tourpro} class="inline-flex items-center gap-2 text-sm text-purple-300 hover:text-white transition-colors">
-            Read the TourPro case study
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
-
-<style>
-  @keyframes ping-slow {
-    75%, 100% {
-      transform: scale(1.5);
-      opacity: 0;
-    }
-  }
-
-  .animate-ping-slow {
-    animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-</style>
