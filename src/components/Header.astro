@@ -2,19 +2,21 @@
 import { siteConfig } from '../config/site'
 ---
 
-<header id="site-header" class="fixed inset-x-0 top-0 z-50">
+<a href="#main" class="fixed top-3 left-3 z-[60] max-w-[calc(100%-1.5rem)] not-focus:pointer-events-none not-focus:opacity-0 rounded-lg bg-white px-4 py-3 text-zinc-950">Skip to main content</a>
+
+<header id="site-header" class="sticky bg-zinc-950 inset-x-0 top-0 z-50">
   <div
     id="header-bg"
     class="pointer-events-none absolute inset-0 border-b border-white/5 bg-zinc-950/80 opacity-0 backdrop-blur-xl transition-opacity duration-300"
   ></div>
 
-  <div class="relative mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
-    <a href="/" class="group flex min-h-11 items-center gap-3">
-      <span aria-hidden="true" class="block h-8 w-8 shrink-0 bg-contain bg-center bg-no-repeat" style="background-image: url('/logo.svg')"></span>
+  <div class="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-[min(5vw,1.25rem)] py-[min(1rem,16px)] sm:px-6 lg:px-8">
+    <a href="/" class="group flex min-w-0 min-h-[44px] items-center gap-[12px]">
+      <span aria-hidden="true" class="block size-[32px] shrink-0 bg-contain bg-center bg-no-repeat" style="background-image: url('/logo.svg')"></span>
       <span class="text-lg font-light tracking-tight text-white">Harmony &amp; Design</span>
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
       <a href={siteConfig.nav.services} class="rounded text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">Services</a>
       <a href={siteConfig.nav.process} class="rounded text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">Process</a>
       <a href={siteConfig.nav.work} class="rounded text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300">Work</a>
@@ -24,19 +26,19 @@ import { siteConfig } from '../config/site'
     <div class="flex items-center gap-3">
       <a
         href={'mailto:' + siteConfig.email}
-        class="hidden min-h-11 items-center rounded-full border border-white/15 px-5 text-sm text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 md:inline-flex"
+        class="hidden min-h-11 items-center rounded-full border border-white/15 px-5 text-sm text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 lg:inline-flex"
       >
         Get in touch
       </a>
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-200 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 md:hidden"
+        class="inline-flex size-[44px] items-center justify-center rounded-full text-zinc-200 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 lg:hidden"
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Open navigation"
       >
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-[20px]">
           <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
       </button>
@@ -45,7 +47,7 @@ import { siteConfig } from '../config/site'
 
   <div
     id="mobile-menu"
-    class="absolute inset-x-0 top-full border-y border-white/10 bg-zinc-950/95 px-5 pb-5 pt-2 shadow-2xl backdrop-blur-xl md:hidden"
+    class="absolute inset-x-0 top-full overflow-y-auto overscroll-contain scroll-py-2 border-y border-white/10 bg-zinc-950/95 px-5 pb-5 pt-2 shadow-2xl backdrop-blur-xl lg:hidden"
     hidden
   >
     <nav class="mx-auto flex max-w-7xl flex-col" aria-label="Mobile navigation">
@@ -92,7 +94,7 @@ import { siteConfig } from '../config/site'
     link.addEventListener('click', () => setMenuOpen(false));
   });
 
-  window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
     if (event.matches) setMenuOpen(false);
   });
 
@@ -104,15 +106,16 @@ import { siteConfig } from '../config/site'
   updateHeaderBackground();
   window.addEventListener('scroll', updateHeaderBackground, { passive: true });
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (event) => {
-      const target = document.querySelector(anchor.getAttribute('href') || '');
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      });
+  if (header) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    }).observe(header);
+
+    document.addEventListener('focusin', (event) => {
+      if (!header.contains(event.target as Node)) setMenuOpen(false);
     });
-  });
+    document.addEventListener('click', (event) => {
+      if (!header.contains(event.target as Node)) setMenuOpen(false);
+    });
+  }
 </script>
