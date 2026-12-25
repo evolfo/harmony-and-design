@@ -10,6 +10,8 @@ interface Props {
   image?: string
   imageAlt?: string
   ogType?: string
+  pageType?: string
+  mainEntityId?: string
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>
 }
 
@@ -20,6 +22,8 @@ const {
   image,
   imageAlt = siteConfig.name,
   ogType = 'website',
+  pageType = 'WebPage',
+  mainEntityId: explicitMainEntityId,
   structuredData,
 } = Astro.props
 
@@ -35,11 +39,11 @@ const pageEntities = structuredData
     : [structuredData]
   : []
 const mainEntity = pageEntities.find((entity) => typeof entity['@id'] === 'string')
-const mainEntityId = mainEntity
+const mainEntityId = explicitMainEntityId ?? (mainEntity
   ? mainEntity['@id']
   : canonicalUrl === `${siteConfig.url}/`
     ? organizationId
-    : undefined
+    : undefined)
 
 const siteEntities = [
   {
@@ -70,7 +74,7 @@ const siteEntities = [
 ]
 
 const pageEntity = {
-  '@type': 'WebPage',
+  '@type': pageType,
   '@id': `${canonicalUrl}#webpage`,
   url: canonicalUrl,
   name: title,
