@@ -53,19 +53,13 @@ const canonicalUrl = new URL(siteConfig.pages.about, `${siteConfig.url}/`).toStr
 ---
 
 <SiteLayout
-  title="About | Harmony & Design"
+  title="About the Web Design & Music Studio | Harmony & Design"
   description="Harmony & Design builds websites and web applications and composes original music, with selected work including TourPro, Wireshark.org, Food of Love Records, and Memoire."
   path={siteConfig.pages.about}
   image="/images/portfolio/tourpro-1100.webp"
   imageAlt="TourPro tour-management platform designed and developed by Harmony & Design"
-  structuredData={{
-    '@type': 'Organization',
-    '@id': `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
-    legalName: siteConfig.legalName,
-    url: `${siteConfig.url}/`,
-    description: 'A studio that designs and builds websites and web applications and composes original music.',
-  }}
+  pageType="AboutPage"
+  mainEntityId={`${siteConfig.url}/#organization`}
 >
   <Header />
 
