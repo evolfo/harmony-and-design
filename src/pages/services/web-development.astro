@@ -57,7 +57,7 @@ import { siteConfig } from '../../config/site'
 				<h2 class="text-2xl md:text-3xl font-light">What we can build together</h2>
 				<div class="grid sm:grid-cols-2 gap-6">
 					<div class="space-y-2"><h3 class="text-lg font-light">Marketing websites and landing pages</h3><p class="text-sm text-zinc-400 leading-relaxed">For a new product or existing brand, make the proposition clear, structure the pages around visitor questions, and give people a clear next step.</p></div>
-					<div class="space-y-2"><h3 class="text-lg font-light">Custom React and Next.js web applications</h3><p class="text-sm text-zinc-400 leading-relaxed">Design interactive product workflows, dashboards and responsive interfaces. TourPro is an example of keeping complex daily operations in a shared application.</p></div>
+					<div class="space-y-2"><h3 class="text-lg font-light">Custom React and Next.js web applications</h3><p class="text-sm text-zinc-400 leading-relaxed">Design interactive product workflows, dashboards and responsive interfaces. The <a href={siteConfig.pages.tourpro} class="text-blue-300 underline underline-offset-4 hover:text-white transition-colors">TourPro case study</a> is an example of keeping complex daily operations in a shared application.</p></div>
 					<div class="space-y-2"><h3 class="text-lg font-light">Content-led websites with Astro</h3><p class="text-sm text-zinc-400 leading-relaxed">For services, portfolios and editorial catalogs, prioritize accessible HTML, readable content and a lightweight frontend.</p></div>
 					<div class="space-y-2"><h3 class="text-lg font-light">Website redesign and frontend quality</h3><p class="text-sm text-zinc-400 leading-relaxed">Discuss a redesign or new view with usability, mobile layouts, technical search fundamentals and performance in scope from the start.</p></div>
 				</div>
@@ -76,54 +76,59 @@ import { siteConfig } from '../../config/site'
 				</ol>
 			</section>
 
-			<section class="grid md:grid-cols-2 gap-12 border-t border-white/10 pt-10">
-				<div class="space-y-5">
+			<section class="space-y-10 border-t border-white/10 pt-10">
+				<div class="max-w-3xl space-y-5">
 					<h2 class="text-2xl md:text-3xl font-light">Tools chosen for the project</h2>
 					<p class="text-zinc-400 leading-relaxed">The current web toolkit includes React, Next.js, Astro, Tailwind CSS, and TypeScript. The right choices depend on the product and the people who will use it.</p>
 				</div>
 				<div class="space-y-6">
 					<div class="space-y-3">
 						<h2 class="text-2xl md:text-3xl font-light">Selected web work</h2>
-						<p class="text-zinc-400 leading-relaxed">Examples include a tour-management product, a network analyzer website, and a record-label site.</p>
+						<p class="text-zinc-400 leading-relaxed">Examples include a tour-management product, a network analyzer website, a skilled nursing operations platform, and a record-label site.</p>
 					</div>
-					<div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-5">
-						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a class="block focus-visible:-outline-offset-4" href={siteConfig.pages.tourpro} aria-label="Read the TourPro case study">
-								<picture class="block">
-                <source type="image/webp" srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" />
-                <img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
-              </picture>
-							</a>
-							<div class="space-y-3 p-5">
+					<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+						<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<picture class="block">
+								<source type="image/webp" srcset="/images/portfolio/tourpro-320.webp 320w, /images/portfolio/tourpro-640.webp 640w, /images/portfolio/tourpro-1100.webp 1100w" sizes="(min-width: 1072px) 239px, (min-width: 1024px) calc(25vw - 27px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" />
+								<img src="/images/portfolio/tourpro.jpg" alt="TourPro tour schedule and logistics dashboard" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
+							</picture>
+							<div class="flex flex-1 flex-col gap-3 p-5">
 								<h3 class="text-lg font-medium text-white">TourPro</h3>
 								<p class="text-sm text-zinc-400 leading-relaxed">A tour-management product by Harmony and Design Inc, with schedules, travel, crew details, and day sheets in one shared system.</p>
-								<div class="flex flex-wrap gap-4 text-sm">
-									<a href={siteConfig.pages.tourpro} class="text-blue-300 hover:text-white transition-colors">Read the TourPro case study</a>
-									<a href="https://www.tourpro.app/" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-white transition-colors">Visit TourPro</a>
+								<div class="mt-auto flex flex-wrap gap-4 text-sm">
+									<a href={siteConfig.pages.tourpro} class="text-blue-300 hover:text-white transition-colors after:absolute after:inset-0">Read the TourPro case study</a>
+									<a href="https://www.tourpro.app/" target="_blank" rel="noopener noreferrer" class="relative z-10 text-blue-300 hover:text-white transition-colors">Visit TourPro</a>
 								</div>
 							</div>
 						</article>
-						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a class="block focus-visible:-outline-offset-4" href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Wireshark.org">
-								<img src="/images/portfolio/wireshark-640.webp" srcset="/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" alt="Wireshark website screenshot" width="1200" height="675" loading="lazy" decoding="async" class="w-full aspect-video object-cover object-top" />
-							</a>
-							<div class="space-y-3 p-5">
+						<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<img src="/images/portfolio/wireshark-640.webp" srcset="/images/portfolio/wireshark-320.webp 320w, /images/portfolio/wireshark-640.webp 640w, /images/portfolio/wireshark-1100.webp 1100w" sizes="(min-width: 1072px) 239px, (min-width: 1024px) calc(25vw - 27px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" alt="Wireshark website screenshot" width="1200" height="675" loading="lazy" decoding="async" class="w-full aspect-[8/5] bg-zinc-950 object-contain object-top" />
+							<div class="flex flex-1 flex-col gap-3 p-5">
 								<h3 class="text-lg font-medium text-white">Wireshark.org</h3>
 								<p class="text-sm text-zinc-400 leading-relaxed">A responsive website for Wireshark, an open-source network protocol analyzer. The site brings product information, community resources, and downloads together for a global network of users.</p>
-								<a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm text-blue-300 hover:text-white transition-colors">Visit website</a>
+								<a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex text-sm text-blue-300 hover:text-white transition-colors after:absolute after:inset-0">Visit Wireshark.org</a>
 							</div>
 						</article>
-						<article class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-							<a class="block focus-visible:-outline-offset-4" href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Food of Love Records">
-								<picture class="block">
-                <source type="image/webp" srcset="/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w" sizes="(min-width: 1072px) 234px, (min-width: 904px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 48px), (min-width: 452px) calc(50vw - 34px), calc(100vw - 3rem)" />
-                <img src="/images/portfolio/food-of-love-records.jpg" alt="Screenshot of the Food of Love Records website" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
-              </picture>
-							</a>
-							<div class="space-y-3 p-5">
+						<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<picture class="block">
+								<source type="image/webp" srcset="/images/portfolio/clarity-320.webp 320w, /images/portfolio/clarity-640.webp 640w, /images/portfolio/clarity-1100.webp 1100w" sizes="(min-width: 1072px) 239px, (min-width: 1024px) calc(25vw - 27px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" />
+								<img src="/images/portfolio/clarity.jpg" alt="Clarity website showing the daily briefing for skilled nursing staff" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
+							</picture>
+							<div class="flex flex-1 flex-col gap-3 p-5">
+								<h3 class="text-lg font-medium text-white">Clarity</h3>
+								<p class="text-sm text-zinc-400 leading-relaxed">An operations platform for skilled nursing facilities, bringing morning meetings, follow-ups, compliance scheduling, and family education into one place.</p>
+								<a href="https://goclarityconnect.com/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex text-sm text-blue-300 hover:text-white transition-colors after:absolute after:inset-0">Visit Clarity</a>
+							</div>
+						</article>
+						<article class="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+							<picture class="block">
+								<source type="image/webp" srcset="/images/portfolio/food-of-love-records-320.webp 320w, /images/portfolio/food-of-love-records-640.webp 640w, /images/portfolio/food-of-love-records-1100.webp 1100w" sizes="(min-width: 1072px) 239px, (min-width: 1024px) calc(25vw - 27px), (min-width: 640px) calc(50vw - 34px), calc(100vw - 3rem)" />
+								<img src="/images/portfolio/food-of-love-records.jpg" alt="Screenshot of the Food of Love Records website" width="1280" height="800" loading="lazy" decoding="async" class="w-full aspect-[8/5] object-cover object-top" />
+							</picture>
+							<div class="flex flex-1 flex-col gap-3 p-5">
 								<h3 class="text-lg font-medium text-white">Food of Love Records</h3>
 								<p class="text-sm text-zinc-400 leading-relaxed">Website work for a record label, organized around its releases, artists, and artwork.</p>
-								<a href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm text-blue-300 hover:text-white transition-colors">Visit website</a>
+								<a href="https://foodofloverecords.com/" target="_blank" rel="noopener noreferrer" class="mt-auto inline-flex text-sm text-blue-300 hover:text-white transition-colors after:absolute after:inset-0">Visit Food of Love Records</a>
 							</div>
 						</article>
 					</div>
