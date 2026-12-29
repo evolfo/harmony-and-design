@@ -119,3 +119,35 @@ test('web service exposes buyer-oriented content and preserves existing contact 
   assert.match(web, /href="mailto:info@tourpro\.app\?subject=Web%20project"/)
   assert.equal(graph(pageHtml('/about')).find((entity) => entity['@type'] === 'AboutPage').mainEntity['@id'], `${origin}/#organization`)
 })
+
+
+test('web service presents the published portfolio with clear, crawlable project links', () => {
+  const web = pageHtml('/services/web-development')
+  const work = web.match(/<h2[^>]*>Selected web work<\/h2>([\s\S]*?)<\/section>/)?.[1]
+  assert.ok(work, 'Selected web work must be present in the static HTML')
+  const links = [...work.matchAll(/<a(?=\s|>)[^>]*>([\s\S]*?)<\/a>/g)].map((match) => ({
+    href: attr(match[0].match(/<a[^>]*>/)[0], 'href'),
+    label: decode(match[1].replace(/<[^>]+>/g, '').trim()),
+  }))
+  assert.deepEqual(links, [
+    { href: '/work/tourpro', label: 'Read the TourPro case study' },
+    { href: 'https://www.tourpro.app/', label: 'Visit TourPro' },
+    { href: 'https://www.wireshark.org/', label: 'Visit Wireshark.org' },
+    { href: 'https://goclarityconnect.com/', label: 'Visit Clarity' },
+    { href: 'https://foodofloverecords.com/', label: 'Visit Food of Love Records' },
+  ])
+  const clarityDescription = 'An operations platform for skilled nursing facilities, bringing morning meetings, follow-ups, compliance scheduling, and family education into one place.'
+  assert.ok(pageHtml('/').includes(clarityDescription), 'Clarity must retain the existing published context')
+  assert.ok(work.includes(clarityDescription), 'Clarity proof must be visible on the web service page')
+  const clarityImage = tags(work, 'img').find((tag) => attr(tag, 'src') === '/images/portfolio/clarity.jpg')
+  assert.ok(clarityImage)
+  assert.equal(attr(clarityImage, 'alt'), 'Clarity website showing the daily briefing for skilled nursing staff')
+  assert.equal(attr(clarityImage, 'loading'), 'lazy')
+  assert.equal(attr(clarityImage, 'width'), '1280')
+  assert.equal(attr(clarityImage, 'height'), '800')
+  const source = tags(work, 'source').find((tag) => attr(tag, 'srcset')?.includes('/images/portfolio/clarity-'))
+  assert.equal(attr(source ?? '', 'srcset'), '/images/portfolio/clarity-320.webp 320w, /images/portfolio/clarity-640.webp 640w, /images/portfolio/clarity-1100.webp 1100w')
+  for (const asset of ['clarity.jpg', 'clarity-320.webp', 'clarity-640.webp', 'clarity-1100.webp']) {
+    assert.ok(existsSync(join(dist, 'images/portfolio', asset)), asset)
+  }
+})
