@@ -1,158 +1,47 @@
 ---
-// Hero section with animated gradients and magnetic cursor effect
 import { siteConfig } from '../config/site'
 ---
 
-<section
-  class="relative min-h-[calc(100svh-var(--header-height,4.75rem))] flex items-center justify-center px-5 sm:px-6 py-12"
->
-  <!-- Animated gradient orbs -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none">
-    <div
-      class="absolute top-1/4 -left-48 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-float"
-    >
-    </div>
-    <div
-      class="absolute bottom-1/4 -right-48 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float-delayed"
-    >
-    </div>
-    <div
-      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"
-    >
-    </div>
-  </div>
-
-  <!-- Gradient mesh overlay -->
-  <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(17,24,39,0),rgba(0,0,0,0.8))] pointer-events-none"
-  >
-  </div>
-
-  <div class="relative z-10 min-w-0 max-w-7xl text-center space-y-8 animate-fade-in-up">
-    <!-- Main heading with gradient text -->
+<section class="studio-hero grid place-items-center border-b border-white/5 px-5 py-8 sm:px-6 sm:py-16 lg:py-20" aria-labelledby="studio-hero-title">
+  <div class="mx-auto flex w-full max-w-5xl min-w-0 flex-col gap-5 text-left sm:items-center sm:gap-7 sm:text-center">
     <h1
-      class="text-[clamp(2rem,10.5vw,3rem)] text-balance sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[1.05]"
+      id="studio-hero-title"
+      class="text-[clamp(2rem,9.2vw,3rem)] text-balance sm:text-6xl md:text-7xl lg:text-[5.5rem] font-light tracking-tight leading-[1.08] text-white"
     >
       <span class="block">Websites, software</span>
-      <span
-        class="block pb-[0.12em] bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-400 bg-clip-text text-transparent"
-      >
-        &amp; original music
-      </span>
+      <span class="block text-zinc-200">&amp; original music</span>
     </h1>
 
-    <!-- Subtitle with refined typography -->
-    <p
-      class="text-lg md:text-xl lg:text-2xl text-zinc-300 max-w-3xl mx-auto font-light leading-relaxed"
-    >
+    <p class="max-w-[65ch] text-base leading-7 text-zinc-300 sm:text-lg lg:text-xl lg:leading-8 font-light">
       Harmony & Design is a studio that designs and builds websites and web apps, and composes music for film, games, podcasts, and brands.
     </p>
 
-    <!-- CTA buttons -->
-    <div
-      class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8"
-    >
+    <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 sm:pt-4">
       <a
         href="#work"
-        class="group relative max-w-full px-6 sm:px-8 py-4 overflow-hidden rounded-full bg-white text-zinc-950 font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-white/20"
+        class="inline-flex min-h-12 max-w-full items-center justify-center rounded-full bg-white px-6 py-3 text-center text-sm font-medium text-zinc-950 motion-safe:transition-colors hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
       >
-        <span class="relative z-10">View selected work</span>
+        View selected work
       </a>
 
       <a
         href={`mailto:${siteConfig.email}`}
-        class="group relative max-w-full px-6 sm:px-8 py-4 overflow-hidden rounded-full border border-white/10 text-sm font-medium transition-all duration-300 hover:border-white/30"
+        class="inline-flex min-h-12 max-w-full items-center justify-center rounded-full border border-white/40 px-6 py-3 text-center text-sm font-medium text-zinc-100 motion-safe:transition-colors hover:border-white/60 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300"
       >
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
-        </div>
-        <span
-          class="relative z-10 text-zinc-300 group-hover:text-white transition-colors duration-300"
-          >Start a conversation</span
-        >
+        Start a conversation
       </a>
     </div>
   </div>
 </section>
 
 <style>
-  @keyframes float {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -30px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
+  .studio-hero {
+    min-height: min(33rem, calc(100svh - var(--header-height, 4.75rem)));
   }
 
-  @keyframes float-delayed {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
+  @media (min-width: 64rem) {
+    .studio-hero {
+      min-height: min(37rem, calc(100svh - var(--header-height, 4.75rem)));
     }
-    33% {
-      transform: translate(-30px, 30px) scale(0.9);
-    }
-    66% {
-      transform: translate(20px, -20px) scale(1.1);
-    }
-  }
-
-  @keyframes pulse-slow {
-    0%,
-    100% {
-      opacity: 0.1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-      opacity: 0.2;
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-  }
-
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes bounce-slow {
-    0%,
-    100% {
-      transform: translateX(-50%) translateY(0);
-    }
-    50% {
-      transform: translateX(-50%) translateY(-10px);
-    }
-  }
-
-  .animate-float {
-    animation: float 20s ease-in-out infinite;
-  }
-
-  .animate-float-delayed {
-    animation: float-delayed 25s ease-in-out infinite;
-  }
-
-  .animate-pulse-slow {
-    animation: pulse-slow 15s ease-in-out infinite;
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 1s ease-out forwards;
-  }
-
-  .animate-bounce-slow {
-    animation: bounce-slow 2s ease-in-out infinite;
   }
 </style>

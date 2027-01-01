@@ -151,3 +151,15 @@ test('web service presents the published portfolio with clear, crawlable project
     assert.ok(existsSync(join(dist, 'images/portfolio', asset)), asset)
   }
 })
+
+test('homepage introduction keeps both studio disciplines and the two clear visitor actions', () => {
+  const home = pageHtml('/')
+  const hero = home.match(/<section[^>]*aria-labelledby="studio-hero-title"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+  assert.ok(hero, 'Homepage introduction must be a named region')
+  const heading = hero.match(/<h1[^>]*id="studio-hero-title"[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+  assert.equal(decode(heading?.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()), 'Websites, software & original music')
+  assert.deepEqual(tags(hero, 'a').map((tag) => attr(tag, 'href')), ['#work', 'mailto:info@tourpro.app'])
+  assert.match(hero, /View selected work/)
+  assert.match(hero, /Start a conversation/)
+  assert.doesNotMatch(hero, /(?:animate-float|animate-pulse-slow|animate-fade-in-up|bg-clip-text)/)
+})
