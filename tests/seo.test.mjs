@@ -163,3 +163,26 @@ test('homepage introduction keeps both studio disciplines and the two clear visi
   assert.match(hero, /Start a conversation/)
   assert.doesNotMatch(hero, /(?:animate-float|animate-pulse-slow|animate-fade-in-up|bg-clip-text)/)
 })
+
+test('About project links name their destinations and the TourPro case study retains its actions', () => {
+  const anchors = (html) => [...html.matchAll(/<a(?=\s|>)([^>]*)>([\s\S]*?)<\/a>/gi)].map(([, attributes, content]) => ({
+    href: attr(attributes, 'href'),
+    name: attr(attributes, 'aria-label') ?? decode(content.replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()),
+  }))
+  const about = anchors(pageHtml('/about'))
+  const projectLinks = about.filter((link) => ['https://www.wireshark.org/', 'https://orcd.co/memoire', 'https://foodofloverecords.com/'].includes(link.href))
+  assert.deepEqual(projectLinks, [
+    { href: 'https://www.wireshark.org/', name: 'Visit Wireshark.org' },
+    { href: 'https://orcd.co/memoire', name: 'Listen to Memoire' },
+    { href: 'https://foodofloverecords.com/', name: 'Visit Food of Love Records' },
+  ])
+  assert.ok(about.some((link) => link.href === '/work/tourpro' && link.name === 'Case study: TourPro'))
+  const work = anchors(pageHtml('/work/tourpro'))
+  for (const expected of [
+    { href: 'https://www.tourpro.app/', name: 'Visit TourPro' },
+    { href: 'https://www.tourpro.app/pricing', name: 'See current plans and pricing' },
+    { href: 'https://apps.apple.com/us/app/tourpro-mobile/id6759233330', name: 'View TourPro on the App Store' },
+    { href: 'https://play.google.com/store/apps/details?id=app.tourpro.mobile', name: 'View TourPro on Google Play' },
+    { href: 'https://www.tourpro.app/about', name: "Read TourPro's About page" },
+  ]) assert.ok(work.some((link) => link.href === expected.href && link.name === expected.name), expected.name)
+})
